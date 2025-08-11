@@ -1,7 +1,7 @@
 import React from "react";
 import { SignIn, useUser } from "@clerk/clerk-react";
 import { Navigate } from "react-router-dom";
-import { Meteors } from "../components/magicui/meteors";
+import { Ripple } from "../components/magicui/ripple"; // Add this import
 
 const AdminLogin: React.FC = () => {
   const { isSignedIn } = useUser();
@@ -12,9 +12,11 @@ const AdminLogin: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full flex flex-col md:flex-row bg-white relative overflow-hidden">
-      {/* Meteors animation as full-page background */}
+      {/* Ripple animation as full-page background */}
       <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
-        <Meteors /> {/* Black meteors */}
+        <div className="relative h-full w-full overflow-hidden">
+          <Ripple />
+        </div>
       </div>
       {/* Main content above animation */}
       <div className="flex flex-col justify-center items-center w-full md:w-1/2 px-6 py-10 md:px-10 md:py-16 relative z-10">

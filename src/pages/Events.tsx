@@ -444,7 +444,7 @@ const Events = () => {
         </div>
       </div>
       
-          {/* Header */}
+          {/* past event Header */}
           <div className="text-center mb-10">
             <h2 className="text-3xl font-bold text-white mb-3">Past Events</h2>
             <p className="text-lg text-white/70">Explore our recently concluded events</p>
@@ -523,9 +523,6 @@ const Events = () => {
                   <div className="mb-8">
                     {/* Individual Category Background Container */}
                     <div className="relative mx-4 rounded-xl overflow-hidden">
-                      {/* Background glass effect for each category */}
-                      <div className="absolute inset-0 bg-black/30 backdrop-blur-sm border border-white/10 rounded-2xl shadow-lg shadow-black/20"></div>
-                      
                       {/* Content container */}
                       <div className="relative z-10 p-6">
                         {/* Category Header */}

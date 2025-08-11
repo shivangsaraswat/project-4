@@ -334,12 +334,11 @@ function AboutUs() {
 
   return (
     <div className="min-h-screen relative bg-black">
-      {/* Background Image with Parallax */}
+      {/* Background Image (fixed, non-moveable) */}
       <div 
-        className="fixed inset-0 z-[1] transition-transform duration-100"
+        className="fixed inset-0 z-[1]"
         style={{
           backgroundImage: `url(https://res.cloudinary.com/dogq9gvo8/image/upload/v1754394299/20250728_1415_Indian_Subcontinent_Trees_remix_01k1835p9df9a9pvr4h1dtftz4_xdzp1e.png)`,
-          transform: `translateY(${scrollY * 0.3}px)`,
           backgroundPosition: 'center top',
           backgroundSize: 'cover',
           backgroundRepeat: 'no-repeat',
