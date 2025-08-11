@@ -56,7 +56,7 @@ const HouseCouncil = () => {
       {/* Main Content */}
       <div className="relative z-[2]">
         <Layout bgImage={null}>
-          <div className="py-6 px-3 sm:px-4 md:px-6 lg:px-8">
+          <div className="flex-1 max-w-full sm:max-w-2xl md:max-w-4xl lg:max-w-5xl mx-auto px-6 py-12">
             {/* Header Section */}
             <motion.div 
               className="text-center mb-8 sm:mb-10"

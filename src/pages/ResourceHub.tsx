@@ -94,7 +94,7 @@ const ResourceHub: React.FC = () => {
 
   return (
     <Layout>
-      <div className="w-full">
+      <div className="flex-1 max-w-full sm:max-w-2xl md:max-w-4xl lg:max-w-5xl mx-auto px-6 py-12">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-white mb-4">Resource Hub</h1>
           <p className="text-lg text-white/80">Access important resources for students and faculty</p>

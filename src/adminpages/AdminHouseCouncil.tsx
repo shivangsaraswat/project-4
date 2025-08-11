@@ -44,16 +44,15 @@ const glassToast = (message: string, type: "success" | "error" | "info" = "info"
 };
 
 const regionOptions = [
-  "North Zone",
-  "South Zone",
-  "West Zone",
-  "East Zone",
-  "Central Zone",
-  "Northeast Zone",
-  "Punjab Region",
-  "Kerala Region",
-  "Gujarat Region",
-  "Rajasthan Region"
+  "Chennai Region",
+  "Kolkata Region",
+  "Bengaluru Region",
+  "Patna Region",
+  "Delhi Region",
+  "Hyderabad Region",
+  "Mumbai Region",
+  "Chandigarh Region",
+  "Lucknow Region"
 ];
 
 const AdminHouseCouncil: React.FC = () => {
@@ -308,7 +307,7 @@ const AdminHouseCouncil: React.FC = () => {
                     <SelectContent>
                       <SelectItem value="House Secretary">House Secretary</SelectItem>
                       <SelectItem value="Deputy Secretary">Deputy Secretary</SelectItem>
-                      <SelectItem value="Harshita Dudeja">Web Admin</SelectItem>
+                      <SelectItem value="Web Admin">Web Admin</SelectItem>
                     </SelectContent>
                   </Select>
                   <Input

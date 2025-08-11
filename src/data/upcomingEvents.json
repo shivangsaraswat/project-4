@@ -10,11 +10,11 @@
     "visible": true,
     "endTime": "17:22",
     "id": 5,
-    "imageUrl": ""
+    "imageUrl": "https://res.cloudinary.com/dogq9gvo8/image/upload/v1754907908/Hacksprint_k0qc2n.jpg"
   },
   {
     "title": "Car Show",
-    "description": "dfdfd",
+    "description": "",
     "date": "2025-08-12",
     "time": "14:14",
     "location": "Google Meet",
@@ -26,21 +26,8 @@
     "id": 4
   },
   {
-    "title": "Guest Session ",
-    "description": "join now",
-    "date": "2025-08-11",
-    "time": "04:28",
-    "location": "Google Meet",
-    "category": "Guest Speaker Sessions",
-    "addedBy": "Shivang Saraswat",
-    "visible": true,
-    "meetLink": "https://meet.google.com/vur-nswh-bhw",
-    "id": 2,
-    "imageUrl": "https://res.cloudinary.com/dogq9gvo8/image/upload/v1754394299/20250728_1415_Indian_Subcontinent_Trees_remix_01k1835p9df9a9pvr4h1dtftz4_xdzp1e.png"
-  },
-  {
     "title": "v cv",
-    "description": "v c ",
+    "description": "",
     "date": "2025-08-13",
     "location": "",
     "visible": true,

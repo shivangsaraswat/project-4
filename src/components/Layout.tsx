@@ -36,7 +36,7 @@ const Layout: React.FC<{ children: React.ReactNode; bgImage?: string | null }> =
         <Navbar />
 
         {/* Page Content */}
-        <div className="flex-1 max-w-full sm:max-w-2xl md:max-w-4xl lg:max-w-5xl mx-auto px-6 py-12">
+        <div className="flex-1 px-0 py-0">
           {children}
         </div>
 

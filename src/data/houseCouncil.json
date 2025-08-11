@@ -2,14 +2,15 @@
   {
     "name": "Devansh Malhotra",
     "position": "House Secretary",
-    "image": "https://res.cloudinary.com/dogq9gvo8/image/upload/v1754402073/WhatsApp_Image_2025-08-05_at_19.18.21_lafgtv.jpg",
+    "image": "https://res.cloudinary.com/dogq9gvo8/image/upload/v1754902205/WhatsApp_Image_2025-08-05_at_19.18.21_-_Edited_-_Edited_ldiyqk.png",
     "description": "Leading the house with dedication and vision for academic excellence",
+    "email": "dsd@gmail.com",
     "id": 1
   },
   {
     "name": "Sravya N",
     "position": "Deputy Secretary",
-    "image": "https://res.cloudinary.com/dogq9gvo8/image/upload/v1754402834/srav2_ozsrmg.jpg",
+    "image": "https://res.cloudinary.com/dogq9gvo8/image/upload/v1754902648/srav2_-_Edited_t1i4wf.png",
     "description": "Supporting house activities and fostering community spirit",
     "email": "namdapha-ds@ds.study.iitm.ac.in",
     "id": 2
@@ -17,8 +18,9 @@
   {
     "name": "Harshita Dudeja",
     "position": "Web Admin",
-    "image": "https://res.cloudinary.com/dogq9gvo8/image/upload/v1754402074/IMG_20241013_185028_753_fa3olk.webp",
+    "image": "https://res.cloudinary.com/dogq9gvo8/image/upload/v1754903588/IMG_20250101_211404_178_-_Edited_-_Edited_orhzmd.png",
     "description": "Managing digital presence and maintaining house website",
+    "email": "dfd@h.com",
     "id": 3
   }
 ]
