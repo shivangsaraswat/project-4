@@ -338,7 +338,7 @@ function AboutUs() {
       <div 
         className="fixed inset-0 z-[1]"
         style={{
-          backgroundImage: `url(https://res.cloudinary.com/dogq9gvo8/image/upload/v1754394299/20250728_1415_Indian_Subcontinent_Trees_remix_01k1835p9df9a9pvr4h1dtftz4_xdzp1e.png)`,
+          backgroundImage: `url(src/assets/graded_4K_100_gm_85_1440_3-178.jpg)`,
           backgroundPosition: 'center top',
           backgroundSize: 'cover',
           backgroundRepeat: 'no-repeat',
