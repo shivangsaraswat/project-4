@@ -36,7 +36,7 @@ const AdminDashboard: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-gray-100 to-gray-200 flex flex-col">
+    <div className="min-h-screen bg-white dark:bg-gray-900 flex flex-col">
       {/* Navbar with logo (hidden on small screens) and left-side dashboard title */}
       <nav className="backdrop-blur-lg bg-white/80 shadow-lg flex items-center justify-between px-6 py-2 mb-8 rounded-b-2xl animate-slide-down w-full fixed top-0 left-0 right-0 border-b border-gray-200 z-10">
         {/* Left: Admin Dashboard title */}

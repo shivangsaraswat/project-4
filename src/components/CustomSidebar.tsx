@@ -62,13 +62,13 @@ const CustomSidebar: React.FC<{ collapsed: boolean; setCollapsed: (c: boolean) =
         </button>
       )}
       <aside
-        className={`fixed top-0 left-0 h-full ${collapsed ? "w-20" : "w-64"} bg-sidebar text-sidebar-foreground border-r border-sidebar-border flex flex-col z-40
+        className={`fixed top-0 left-0 h-full ${collapsed ? "w-20" : "w-64"} bg-white dark:bg-gray-900 border-r border-sidebar-border flex flex-col z-40
           transition-all duration-500 ease-in-out
           ${open ? "translate-x-0 opacity-100 scale-100" : "-translate-x-full opacity-0 scale-95"}
           ${isMobile ? "absolute" : ""}
         `}
       >
-        <Card className="m-0 h-full rounded-none shadow-none border-none bg-sidebar flex flex-col">
+        <Card className="m-0 h-full rounded-none shadow-none border-none bg-transparent flex flex-col">
           <CardHeader className={`flex flex-row items-center gap-4 px-6 pt-8 pb-6 border-b border-border relative`}>
             {/* Hide logo when collapsed */}
             {!collapsed && (
@@ -79,12 +79,12 @@ const CustomSidebar: React.FC<{ collapsed: boolean; setCollapsed: (c: boolean) =
               />
             )}
             {/* Only show title if not collapsed */}
-            <CardTitle className={`text-xl font-bold text-muted-foreground transition-all duration-300 ${collapsed ? "opacity-0 w-0" : "opacity-100 w-auto"}`}>
+            <CardTitle className={`text-xl font-bold text-muted-foreground dark:text-gray-100 transition-all duration-300 ${collapsed ? "opacity-0 w-0" : "opacity-100 w-auto"}`}>
               Admin Panel
             </CardTitle>
             {/* Toggle button */}
             <button
-              className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/70 rounded-full p-1 shadow hover:bg-purple-100 transition"
+              className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/70 dark:bg-gray-800 rounded-full p-1 shadow hover:bg-purple-100 dark:hover:bg-purple-900 transition"
               onClick={() => setCollapsed(!collapsed)}
               aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             >
@@ -104,12 +104,12 @@ const CustomSidebar: React.FC<{ collapsed: boolean; setCollapsed: (c: boolean) =
                       className={`flex gap-3 items-center px-4 py-2 font-medium w-full transition text-left
                         ${location.pathname === link.route
                           ? "bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-bold shadow"
-                          : "hover:bg-gray-200 text-muted-foreground"}
+                          : "hover:bg-gray-200 dark:hover:bg-gray-800 text-muted-foreground dark:text-gray-300"}
                       `}
                     >
                       {/* Icon always visible */}
                       {React.cloneElement(link.icon, {
-                        className: location.pathname === link.route ? "text-white" : "text-muted-foreground",
+                        className: location.pathname === link.route ? "text-white" : "text-muted-foreground dark:text-gray-300",
                       })}
                       {/* Text hidden when collapsed */}
                       <span className={`text-base font-semibold whitespace-nowrap transition-all duration-300 ${collapsed ? "opacity-0 w-0" : "opacity-100 w-auto"}`}>
@@ -134,7 +134,7 @@ const CustomSidebar: React.FC<{ collapsed: boolean; setCollapsed: (c: boolean) =
                 }}
                 afterSignOutUrl="/"
               />
-              <span className={`text-sm text-muted-foreground font-medium transition-all duration-300 ${collapsed ? "opacity-0 w-0" : "opacity-100 w-auto"}`}>
+              <span className={`text-sm text-muted-foreground dark:text-gray-300 font-medium transition-all duration-300 ${collapsed ? "opacity-0 w-0" : "opacity-100 w-auto"}`}>
                 {user?.emailAddresses[0]?.emailAddress || "admin@example.com"}
               </span>
             </div>

@@ -113,15 +113,15 @@ const AdminResourceHub: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100">
+    <div className="flex min-h-screen bg-white dark:bg-gray-900">
       <CustomSidebar />
       <main className="flex-1 flex justify-start items-start ml-4 md:ml-72 py-12 px-2">
         <div className="w-full max-w-7xl">
-          <h1 className="text-3xl font-extrabold mb-8 text-muted-foreground text-left">Resource Hub</h1>
+          <h1 className="text-3xl font-extrabold mb-8 text-muted-foreground dark:text-gray-100 text-left">Resource Hub</h1>
           
           {/* Add/Edit Resource Section */}
-          <div className="rounded-2xl border border-border bg-white/80 p-6 sm:p-10 w-full">
-            <h2 className="text-xl font-bold mb-4 text-muted-foreground">Add / Edit Resource</h2>
+          <div className="rounded-2xl border border-border bg-white/80 dark:bg-gray-900 p-6 sm:p-10 w-full shadow-lg">
+            <h2 className="text-xl font-bold mb-4 text-muted-foreground dark:text-gray-100">Add / Edit Resource</h2>
             <Table className="w-full">
               <TableCaption>Manage your resources below. Click "Edit" to modify or "Delete" to remove.</TableCaption>
               <TableBody>
@@ -132,7 +132,7 @@ const AdminResourceHub: React.FC = () => {
                       value={form.title || ""}
                       onChange={handleChange}
                       placeholder="Title"
-                      className="w-full p-2 rounded bg-background border border-border text-muted-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
+                      className="w-full p-2 rounded bg-background border border-border text-muted-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-500 transition dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                     />
                   </TableCell>
                   <TableCell>
@@ -141,7 +141,7 @@ const AdminResourceHub: React.FC = () => {
                       value={form.description || ""}
                       onChange={handleChange}
                       placeholder="Description"
-                      className="w-full p-2 rounded bg-background border border-border text-muted-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
+                      className="w-full p-2 rounded bg-background border border-border text-muted-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-500 transition dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                       rows={1}
                     />
                   </TableCell>
@@ -168,7 +168,7 @@ const AdminResourceHub: React.FC = () => {
                       value={form.url || ""}
                       onChange={handleChange}
                       placeholder="URL"
-                      className="w-full p-2 rounded bg-background border border-border text-muted-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
+                      className="w-full p-2 rounded bg-background border border-border text-muted-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-500 transition dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                     />
                   </TableCell>
                   <TableCell>
@@ -221,7 +221,7 @@ const AdminResourceHub: React.FC = () => {
                       value={form.internalPath || ""}
                       onChange={handleChange}
                       placeholder="Internal Path"
-                      className="w-full p-2 rounded bg-background border border-border text-muted-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
+                      className="w-full p-2 rounded bg-background border border-border text-muted-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-500 transition dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                     />
                   </TableCell>
                   <TableCell>
@@ -251,19 +251,19 @@ const AdminResourceHub: React.FC = () => {
           <div className="my-8" />
 
           {/* Existing Resources Section */}
-          <div className="rounded-2xl border border-border bg-white/80 p-6 sm:p-10 w-full animate-fade-in-up delay-150">
-            <h2 className="text-xl font-bold mb-4 text-muted-foreground">Existing Resources</h2>
-            <Table className="w-full">
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-[12%]">Title</TableHead>
-                  <TableHead className="w-[18%]">Description</TableHead>
-                  <TableHead className="w-[10%]">Type</TableHead>
-                  <TableHead className="w-[15%]">URL</TableHead>
-                  <TableHead className="w-[10%]">Date Added</TableHead>
-                  <TableHead className="w-[10%]">Category</TableHead>
-                  <TableHead className="w-[13%]">Internal Path</TableHead>
-                  <TableHead className="w-[12%]">Actions</TableHead>
+          <div className="rounded-2xl border border-border bg-white/80 dark:bg-gray-900 p-6 sm:p-10 w-full animate-fade-in-up delay-150 shadow-lg">
+            <h2 className="text-xl font-bold mb-4 text-muted-foreground dark:text-gray-100">Existing Resources</h2>
+            <Table className="w-full dark:bg-gray-900 dark:text-gray-100">
+              <TableHeader className="dark:bg-gray-800">
+                <TableRow className="dark:bg-gray-800">
+                  <TableHead className="dark:text-gray-300">Title</TableHead>
+                  <TableHead className="w-[18%] dark:text-gray-300">Description</TableHead>
+                  <TableHead className="w-[10%] dark:text-gray-300">Type</TableHead>
+                  <TableHead className="w-[15%] dark:text-gray-300">URL</TableHead>
+                  <TableHead className="w-[10%] dark:text-gray-300">Date Added</TableHead>
+                  <TableHead className="w-[10%] dark:text-gray-300">Category</TableHead>
+                  <TableHead className="w-[13%] dark:text-gray-300">Internal Path</TableHead>
+                  <TableHead className="w-[12%] dark:text-gray-300">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

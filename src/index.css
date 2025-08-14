@@ -254,3 +254,7 @@
   0% {background-position: 0 0}
   0% {background-position: 100% -100%}
   }
+
+.admin-bg {
+  background: linear-gradient(135deg, #181c24 0%, #0e1117 100%);
+}

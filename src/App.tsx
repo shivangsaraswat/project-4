@@ -17,10 +17,11 @@ import AdminEvents from "./adminpages/AdminEvents";
 import AdminSettings from './adminpages/AdminSetting'; // Import your settings page
 import AdminHouseCouncil from './adminpages/AdminHouseCouncil';
 import AdminTeams from './adminpages/AdminTeams';
+import { ThemeProvider } from "./components/ThemeProvider";
 
 function App() {
   return (
-    <>
+    <ThemeProvider>
       <Routes>
         {/* Default route (Landing Page) */}
         <Route path="/home" element={<LandingPage />} />
@@ -60,7 +61,7 @@ function App() {
         <Route path="/admin/teams" element={<AdminTeams />} /> {/* Added Teams route */}
       </Routes>
       <Toaster richColors position="top-right" />
-    </>
+    </ThemeProvider>
   );
 }
 

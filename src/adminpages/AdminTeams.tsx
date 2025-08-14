@@ -200,18 +200,14 @@ const AdminTeams: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-white">
+    <div className="flex min-h-screen bg-white dark:bg-gray-900">
       <CustomSidebar collapsed={sidebarCollapsed} setCollapsed={setSidebarCollapsed} />
-      <main
-        className={`flex-1 flex justify-start items-start py-12 px-2 transition-all duration-500 ${
-          sidebarCollapsed ? "ml-24" : "ml-72"
-        }`}
-      >
+      <main className={`flex-1 flex justify-start items-start py-12 px-2 transition-all duration-500 ${sidebarCollapsed ? "ml-24" : "ml-72"}`}>
         <div className="w-full max-w-7xl">
-          <h1 className="text-3xl font-extrabold mb-8 text-muted-foreground text-left">
+          <h1 className="text-3xl font-extrabold mb-8 text-muted-foreground dark:text-gray-100 text-left">
             Manage Teams Page
           </h1>
-          <Card className="p-6 mb-8 rounded-2xl border bg-background">
+          <Card className="p-6 mb-8 rounded-2xl border border-border bg-white/80 dark:bg-gray-900 shadow-lg">
             <h2 className="text-xl font-bold mb-4 text-muted-foreground">
               {category === "webOps"
                 ? "Add Member for Web-ops Team"
@@ -252,6 +248,7 @@ const AdminTeams: React.FC = () => {
                   }}
                   required
                   disabled={!category}
+                  className="dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                 />
                 <Input
                   placeholder="Role"
@@ -265,6 +262,7 @@ const AdminTeams: React.FC = () => {
                   }}
                   required
                   disabled={!category}
+                  className="dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                 />
                 <Input
                   placeholder="Image URL"
@@ -277,6 +275,7 @@ const AdminTeams: React.FC = () => {
                     setForm({ ...form, image: e.target.value });
                   }}
                   disabled={!category}
+                  className="dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                 />
                 <Input
                   placeholder="Email"
@@ -291,6 +290,7 @@ const AdminTeams: React.FC = () => {
                   }}
                   required
                   disabled={!category}
+                  className="dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                 />
               </div>
               <Textarea
@@ -303,7 +303,7 @@ const AdminTeams: React.FC = () => {
                   }
                   setForm({ ...form, description: e.target.value });
                 }}
-                className="min-h-[60px]"
+                className="min-h-[60px] dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                 required
                 disabled={!category}
               />
@@ -333,13 +333,13 @@ const AdminTeams: React.FC = () => {
           </Card>
           {/* Team Tables */}
           <>
-            <Card className="p-6 rounded-2xl border bg-background mb-8">
-              <h2 className="text-xl font-bold mb-4 text-muted-foreground">Web-ops Team</h2>
-              <Table className="w-full">
-                <TableCaption>Manage your Web-ops team members. Drag to reorder, edit, or delete.</TableCaption>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Name</TableHead>
+            <Card className="p-6 rounded-2xl border border-border bg-white/80 dark:bg-gray-900 mb-8 shadow-lg">
+              <h2 className="text-xl font-bold mb-4 text-muted-foreground dark:text-gray-100">Web-ops Team</h2>
+              <Table className="w-full dark:bg-gray-900 dark:text-gray-100">
+                <TableCaption className="dark:text-gray-400">Manage your Web-ops team members. Drag to reorder, edit, or delete.</TableCaption>
+                <TableHeader className="dark:bg-gray-800">
+                  <TableRow className="dark:bg-gray-800">
+                    <TableHead className="dark:text-gray-300">Name</TableHead>
                     <TableHead>Role</TableHead>
                     <TableHead>Image</TableHead>
                     <TableHead>Description</TableHead>
@@ -418,13 +418,13 @@ const AdminTeams: React.FC = () => {
                 </TableBody>
               </Table>
             </Card>
-            <Card className="p-6 rounded-2xl border bg-background mb-8">
-              <h2 className="text-xl font-bold mb-4 text-muted-foreground">PR Team</h2>
-              <Table className="w-full">
-                <TableCaption>Manage your PR team members. Drag to reorder, edit, or delete.</TableCaption>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Name</TableHead>
+            <Card className="p-6 rounded-2xl border border-border bg-white/80 dark:bg-gray-900 mb-8 shadow-lg">
+              <h2 className="text-xl font-bold mb-4 text-muted-foreground dark:text-gray-100">PR Team</h2>
+              <Table className="w-full dark:bg-gray-900 dark:text-gray-100">
+                <TableCaption className="dark:text-gray-400">Manage your PR team members. Drag to reorder, edit, or delete.</TableCaption>
+                <TableHeader className="dark:bg-gray-800">
+                  <TableRow className="dark:bg-gray-800">
+                    <TableHead className="dark:text-gray-300">Name</TableHead>
                     <TableHead>Role</TableHead>
                     <TableHead>Image</TableHead>
                     <TableHead>Description</TableHead>
@@ -503,13 +503,13 @@ const AdminTeams: React.FC = () => {
                 </TableBody>
               </Table>
             </Card>
-            <Card className="p-6 rounded-2xl border bg-background mb-8">
-              <h2 className="text-xl font-bold mb-4 text-muted-foreground">Outreach Team</h2>
-              <Table className="w-full">
-                <TableCaption>Manage your Outreach team members. Drag to reorder, edit, or delete.</TableCaption>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Name</TableHead>
+            <Card className="p-6 rounded-2xl border border-border bg-white/80 dark:bg-gray-900 mb-8 shadow-lg">
+              <h2 className="text-xl font-bold mb-4 text-muted-foreground dark:text-gray-100">Outreach Team</h2>
+              <Table className="w-full dark:bg-gray-900 dark:text-gray-100">
+                <TableCaption className="dark:text-gray-400">Manage your Outreach team members. Drag to reorder, edit, or delete.</TableCaption>
+                <TableHeader className="dark:bg-gray-800">
+                  <TableRow className="dark:bg-gray-800">
+                    <TableHead className="dark:text-gray-300">Name</TableHead>
                     <TableHead>Role</TableHead>
                     <TableHead>Image</TableHead>
                     <TableHead>Description</TableHead>
