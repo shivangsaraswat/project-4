@@ -37,7 +37,7 @@ const Layout: React.FC<{ style?: React.CSSProperties }> = ({
         </div>
 
         {/* Floating Chatbot - appears on every page */}
-        <FloatingChatbot />
+        {/* <FloatingChatbot /> */}
       </div>
 
       {/* Footer - appears on every page, outside main content */}

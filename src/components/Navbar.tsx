@@ -61,7 +61,7 @@ const Navbar = () => {
           }`}
         >
           {/* Desktop Nav - Left */}
-          <div className="hidden md:flex space-x-10 font-fantasy text-lg font-bold">
+          <div className="hidden md:flex space-x-10 font-fantasy text-lg font-bold pl-8">
             <Link to="/about" className="text-white hover:text-purple-400 transition">
               About Us
             </Link>
@@ -93,7 +93,7 @@ const Navbar = () => {
           </div>
 
           {/* Desktop Nav - Right */}
-          <div className="hidden md:flex space-x-10 font-fantasy text-lg font-bold items-center">
+          <div className="hidden md:flex space-x-10 font-fantasy text-lg font-bold items-center pr-8">
             <Link to="/resource-hub" className="text-white hover:text-purple-400 transition">
               Resource Hub
             </Link>

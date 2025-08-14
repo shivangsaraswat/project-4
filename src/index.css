@@ -258,3 +258,18 @@
 .admin-bg {
   background: linear-gradient(135deg, #181c24 0%, #0e1117 100%);
 }
+
+/* read transform from CSS variable; JS will update --landing-translate on the container */
+.landing-bg-image {
+  transform: translateY(var(--landing-translate, 18%));
+  will-change: transform;
+}
+
+/* fallback / no-JS breakpoints */
+@media (min-width: 768px) {
+  :root { --landing-translate: 28%; }
+}
+@media (min-width: 1024px) {
+  :root { --landing-translate: 40%; }
+}
+
