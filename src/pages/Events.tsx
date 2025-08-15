@@ -3,6 +3,8 @@ import { FiClock, FiMapPin, FiChevronRight, FiChevronLeft, FiChevronDown, FiChev
 import Layout from '../components/Layout';
 import { differenceInHours, parseISO } from "date-fns";
 import defaultEventImg from '../assets/default-event.png';
+import Background2 from '../assets/bg-4.png';
+import TwinkleOverlay from '../components/TwinkleOverlay';
 
 interface Event {
   id: number;
@@ -130,7 +132,24 @@ const Events = () => {
   const currentEvent = upcomingEvents[currentEventIndex];
 
   return (
+     <>
+      {/* full-viewport fixed background behind navbar and all content */}
+      <div
+        aria-hidden
+        className="fixed inset-0 -z-50 bg-center bg-cover bg-no-repeat"
+        style={{
+          backgroundImage: `url(${Background2})`,
+          backgroundAttachment: 'fixed',
+          backgroundPosition: 'center center',
+        }}
+      />
+      {/* procedural twinkling stars overlay (sits above bg, below content) */}
+    <TwinkleOverlay count={60} opacity={0.65} />
+
+
     <Layout>
+       
+
       {/* Upcoming Events Section */}
       <div className="flex-1 max-w-full sm:max-w-2xl md:max-w-4xl lg:max-w-5xl mx-auto px-6 py-12">
         {/* Complete glassmorphism background wrapper for Upcoming Events */}
@@ -651,6 +670,7 @@ const Events = () => {
         </div>
       </div>
     </Layout>
+    </>
   );
 };
 

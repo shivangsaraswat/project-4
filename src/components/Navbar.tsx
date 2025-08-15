@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import ActiveNavLink from './ActiveNavLink';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -62,15 +63,15 @@ const Navbar = () => {
         >
           {/* Desktop Nav - Left */}
           <div className="hidden md:flex space-x-10 font-fantasy text-lg font-bold pl-8">
-            <Link to="/about" className="text-white hover:text-purple-400 transition">
+            <ActiveNavLink to="/about" className="transition" >
               About Us
-            </Link>
-            <Link to="/house-council" className="text-white hover:text-purple-400 transition">
+            </ActiveNavLink>
+            <ActiveNavLink to="/house-council" className="transition">
               House Council
-            </Link>
-            <Link to="/teams" className="text-white hover:text-purple-400 transition">
+            </ActiveNavLink>
+            <ActiveNavLink to="/teams" className="transition">
               Teams
-            </Link>
+            </ActiveNavLink>
           </div>
 
           {/* Center Logo for Large Screens */}
@@ -94,18 +95,15 @@ const Navbar = () => {
 
           {/* Desktop Nav - Right */}
           <div className="hidden md:flex space-x-10 font-fantasy text-lg font-bold items-center pr-8">
-            <Link to="/resource-hub" className="text-white hover:text-purple-400 transition">
+            <ActiveNavLink to="/resource-hub" className="transition">
               Resource Hub
-            </Link>
-            <Link to="/events" className="text-white hover:text-purple-400 transition">
+            </ActiveNavLink>
+            <ActiveNavLink to="/events" className="transition">
               Events
-            </Link>
-            <Link
-              to="/chat-bot"
-              className="bg-purple-600/70 hover:bg-purple-600 px-4 py-1.5 rounded-full text-white transition-colors border border-purple-400/50 shadow-md shadow-purple-500/20 pulse-subtle"
-            >
-              Join Us
-            </Link>
+            </ActiveNavLink>
+            <ActiveNavLink to="/whatsapp-verify" className="transition">
+              Join WhatsApp
+            </ActiveNavLink>
           </div>
 
           {/* Small Screen Layout */}
@@ -156,48 +154,24 @@ const Navbar = () => {
             className="absolute top-20 left-4 right-4 bg-black/90 backdrop-blur-lg rounded-2xl px-6 py-8 flex flex-col items-center space-y-6 shadow-xl shadow-black/50 border border-white/10"
             onClick={(e) => e.stopPropagation()}
           >
-            <Link
-              to="/home"
-              className="text-white hover:text-purple-400 transition-all duration-200 hover:translate-x-1 text-lg font-bold flex items-center"
-              onClick={() => setIsOpen(false)}
-            >
+            <ActiveNavLink to="/home" className="transition-all duration-200 hover:translate-x-1 text-lg font-bold flex items-center" onClick={() => setIsOpen(false)}>
               Home
-            </Link>
-            <Link
-              to="/about"
-              className="text-white hover:text-purple-400 transition-all duration-200 hover:translate-x-1 text-lg font-bold"
-              onClick={() => setIsOpen(false)}
-            >
+            </ActiveNavLink>
+            <ActiveNavLink to="/about" className="transition-all duration-200 hover:translate-x-1 text-lg font-bold" onClick={() => setIsOpen(false)}>
               About Us
-            </Link>
-            <Link
-              to="/house-council"
-              className="text-white hover:text-purple-400 transition-all duration-200 hover:translate-x-1 text-lg font-bold"
-              onClick={() => setIsOpen(false)}
-            >
+            </ActiveNavLink>
+            <ActiveNavLink to="/house-council" className="transition-all duration-200 hover:translate-x-1 text-lg font-bold" onClick={() => setIsOpen(false)}>
               House Council
-            </Link>
-            <Link
-              to="/teams"
-              className="text-white hover:text-purple-400 transition-all duration-200 hover:translate-x-1 text-lg font-bold"
-              onClick={() => setIsOpen(false)}
-            >
+            </ActiveNavLink>
+            <ActiveNavLink to="/teams" className="transition-all duration-200 hover:translate-x-1 text-lg font-bold" onClick={() => setIsOpen(false)}>
               Teams
-            </Link>
-            <Link
-              to="/resource-hub"
-              className="text-white hover:text-purple-400 transition-all duration-200 hover:translate-x-1 text-lg font-bold"
-              onClick={() => setIsOpen(false)}
-            >
+            </ActiveNavLink>
+            <ActiveNavLink to="/resource-hub" className="transition-all duration-200 hover:translate-x-1 text-lg font-bold" onClick={() => setIsOpen(false)}>
               Resource Hub
-            </Link>
-            <Link
-              to="/events"
-              className="text-white hover:text-purple-400 transition-all duration-200 hover:translate-x-1 text-lg font-bold"
-              onClick={() => setIsOpen(false)}
-            >
+            </ActiveNavLink>
+            <ActiveNavLink to="/events" className="transition-all duration-200 hover:translate-x-1 text-lg font-bold" onClick={() => setIsOpen(false)}>
               Events
-            </Link>
+            </ActiveNavLink>
             <Link
               to="/chat-bot"
               className="bg-purple-600/70 hover:bg-purple-600 px-6 py-2 rounded-full text-white transition-colors border border-purple-400/50 shadow-md mt-4 text-lg"

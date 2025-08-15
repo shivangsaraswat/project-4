@@ -1,4 +1,5 @@
 import React, { useRef, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
 import BG2 from '../assets/Background2.png'; // new page background
 import '../index.css'; 
@@ -21,9 +22,9 @@ const LandingPage: React.FC = () => {
               <span className="text-purple-600 block -mt-1">House</span>
             </h1>
             <div className="mt-6 flex items-center justify-center gap-3">
-              <button className="bg-purple-600 text-white px-3 py-2 rounded-full shadow hover:shadow-lg transition text-sm ">
+              <Link to="/whatsapp-verify" className="bg-purple-600 text-white px-3 py-2 rounded-full shadow hover:shadow-lg transition text-sm inline-block">
                 Join WhatsApp Community →
-              </button>
+              </Link>
             </div>
           </main>
         </Layout>
