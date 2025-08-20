@@ -55,11 +55,16 @@ const Navbar = () => {
         }}
       >
         <div
-          className={`backdrop-blur-md text-white rounded-3xl px-4 sm:px-8 w-full max-w-6xl mx-auto flex justify-between items-center border border-white/30 relative transition-all duration-300 ${
+          className={`backdrop-blur-md text-white rounded-3xl px-4 sm:px-8 w-full max-w-6xl mx-auto flex justify-between items-center relative transition-all duration-300 ${
             isScrolled
-              ? 'h-16 bg-black/60 shadow-xl shadow-black/50'
-              : 'h-24 bg-black/80'
+              ? 'h-16 bg-black/60 shadow-2xl shadow-black/60 border-2 border-white/40 border-t-white/60 border-l-white/50'
+              : 'h-24 bg-black/80 shadow-xl shadow-black/40 border-2 border-white/30 border-t-white/50 border-l-white/40'
           }`}
+          style={{
+            boxShadow: isScrolled
+              ? '0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2)'
+              : '0 20px 40px -8px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.15)'
+          }}
         >
           {/* Desktop Nav - Left */}
           <div className="hidden md:flex space-x-10 font-fantasy text-lg font-bold pl-8">

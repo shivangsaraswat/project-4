@@ -15,25 +15,25 @@ const AnimatedValueCard = () => {
   const values: ValueItem[] = [
     {
       title: "Excellence",
-      description: "We strive for excellence in all our endeavors, pushing boundaries and setting high standards for academic and personal growth.",
+      description: "We strive for excellence in all our endeavors, pushing boundaries.",
       icon: "🏆",
       image: "https://res.cloudinary.com/dogq9gvo8/image/upload/v1754390919/1000073005-modified_a0ou2c.png"
     },
     {
       title: "Inclusivity", 
-      description: "We celebrate diversity and create an environment where everyone feels welcome, valued, and empowered to contribute.",
+      description: "We celebrate diversity and create an environment where everyone feels welcome.",
       icon: "🤝",
       image: "https://res.cloudinary.com/dogq9gvo8/image/upload/v1754487754/20250728_1547_Group_Beach_Gathering_remix_01k188e475eezvtpq51c33z8c3-2_w85umz.png"
     },
     {
       title: "Innovation",
-      description: "We encourage creative thinking and novel approaches to challenges, fostering a culture of continuous learning.",
+      description: "We encourage creative thinking and novel approaches to challenges.",
       icon: "💡",
       image: "https://res.cloudinary.com/dogq9gvo8/image/upload/v1754394299/20250728_1415_Indian_Subcontinent_Trees_remix_01k1835p9df9a9pvr4h1dtftz4_xdzp1e.png"
     },
     {
       title: "Community",
-      description: "We build strong bonds through shared experiences, mutual support, and collaborative endeavors that last a lifetime.",
+      description: "We build strong bonds through shared experiences, mutual support.",
       icon: "🌟",
       image: "https://res.cloudinary.com/dogq9gvo8/image/upload/v1754390919/1000073005-modified_a0ou2c.png"
     }

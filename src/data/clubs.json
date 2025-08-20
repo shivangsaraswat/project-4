@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "name": "Tech Club",
+    "description": "Explore the latest in technology, programming, and innovation. Join us for hackathons, coding workshops, and tech talks that shape the future.",
+    "logo": "🚀",
+    "color": "#3B82F6",
+    "members": 45,
+    "activities": ["Hackathons", "Coding Workshops", "Tech Talks", "Project Development"],
+    "meetingTime": "Every Friday 7:00 PM",
+    "contact": "techclub@namdapha.com"
+  },
+  {
+    "id": 2,
+    "name": "Cultural Club",
+    "description": "Celebrate diversity through art, music, dance, and cultural events. Express your creativity and connect with traditions from around the world.",
+    "logo": "🎭",
+    "color": "#EC4899",
+    "members": 62,
+    "activities": ["Dance Performances", "Music Events", "Art Exhibitions", "Cultural Festivals"],
+    "meetingTime": "Every Tuesday 6:30 PM",
+    "contact": "cultural@namdapha.com"
+  },
+  {
+    "id": 3,
+    "name": "Sports Club",
+    "description": "Stay active and competitive with various sports activities. From cricket to badminton, we promote fitness and team spirit.",
+    "logo": "⚽",
+    "color": "#10B981",
+    "members": 38,
+    "activities": ["Cricket Matches", "Badminton Tournaments", "Fitness Sessions", "Sports Events"],
+    "meetingTime": "Every Sunday 5:00 PM",
+    "contact": "sports@namdapha.com"
+  },
+  {
+    "id": 4,
+    "name": "Literary Club",
+    "description": "Dive into the world of words, stories, and ideas. Share your thoughts through writing, debates, and literary discussions.",
+    "logo": "📚",
+    "color": "#8B5CF6",
+    "members": 29,
+    "activities": ["Writing Workshops", "Poetry Sessions", "Book Discussions", "Debate Competitions"],
+    "meetingTime": "Every Wednesday 7:30 PM",
+    "contact": "literary@namdapha.com"
+  },
+  {
+    "id": 5,
+    "name": "Photography Club",
+    "description": "Capture moments and tell stories through the lens. Learn photography techniques and showcase your creative vision.",
+    "logo": "📸",
+    "color": "#F59E0B",
+    "members": 33,
+    "activities": ["Photo Walks", "Editing Workshops", "Exhibitions", "Photography Contests"],
+    "meetingTime": "Every Saturday 4:00 PM",
+    "contact": "photography@namdapha.com"
+  },
+  {
+    "id": 6,
+    "name": "Environmental Club",
+    "description": "Work towards a sustainable future through environmental awareness and action. Join our green initiatives and make a difference.",
+    "logo": "🌱",
+    "color": "#059669",
+    "members": 41,
+    "activities": ["Tree Plantation", "Awareness Campaigns", "Sustainability Projects", "Nature Walks"],
+    "meetingTime": "Every Thursday 6:00 PM",
+    "contact": "environment@namdapha.com"
+  }
+]

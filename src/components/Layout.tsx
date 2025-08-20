@@ -3,9 +3,14 @@ import Navbar from './Navbar';
 import FloatingChatbot from './ui/FloatingChatbot';
 import Footer from './ui/Footer'; // <-- Import Footer
 
-const Layout: React.FC<{ style?: React.CSSProperties }> = ({ 
-  children, 
-  style 
+interface LayoutProps {
+  children: React.ReactNode;
+  style?: React.CSSProperties;
+}
+
+const Layout: React.FC<LayoutProps> = ({
+  children,
+  style
 }) => {
   return (
     <div
@@ -26,26 +31,16 @@ const Layout: React.FC<{ style?: React.CSSProperties }> = ({
         <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/15 to-transparent"></div>
       </div> */}
 
-      {/* Main Content Container */}
-      <div className="relative z-10 w-full min-h-screen flex flex-col">
-        {/* Navbar */}
-        <Navbar />
+      {/* Navbar - Fixed positioning with high z-index */}
+      <Navbar />
 
-        {/* Page Content */}
-        <div className="flex-1 px-0 py-0">
-          {children}
-        </div>
-
-        {/* Floating Chatbot - appears on every page */}
-        {/* <FloatingChatbot /> */}
+      {/* Page Content */}
+      <div className="relative w-full">
+        {children}
       </div>
 
-      {/* Footer - appears on every page, outside main content */}
-      {/* {showFooter && (
-        <footer className="w-full bg-gray-900 text-white py-6 text-center">
-          <p className="text-sm">© 2025 Namdapha House. All rights reserved.</p>
-        </footer>
-      )} */}
+      {/* Floating Chatbot - appears on every page */}
+      {/* <FloatingChatbot /> */}
     </div>
   );
 };
