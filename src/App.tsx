@@ -14,7 +14,7 @@ import AdminDashboard from './adminpages/AdminDashboard';
 import AdminImportantLinks from './adminpages/AdminImportantLinks';
 import AdminResourceHub from './adminpages/AdminResourceHub';
 import AdminEvents from "./adminpages/AdminEvents";
-import AdminSettings from './adminpages/AdminSetting'; // Import your settings page
+import AdminSettings from './adminpages/AdminSetting';
 import AdminHouseCouncil from './adminpages/AdminHouseCouncil';
 import AdminTeams from './adminpages/AdminTeams';
 import { ThemeProvider } from "./components/ThemeProvider";
@@ -29,17 +29,15 @@ function App() {
         {/* Redirect from root to home */}
         <Route path="/" element={<Navigate replace to="/home" />} />
 
-        {/* Other routes */}
+        {/* routes */}
         <Route path="/about" element={<About/>} />
         <Route path="/imp-links" element={<ImpLinks />} />
-        
-        {/* New routes */}
         <Route path="/teams" element={<Teams />} />
         <Route path="/house-council" element={<HouseCouncil />} />
         <Route path="/events" element={<Events />} />
         <Route path="/resource-hub" element={<ResourceHub />} />
-        <Route path="/whatsapp-verify" element={<WhatsappVerify />} /> {/* Added route */}
-        <Route path="/admin" element={<AdminLogin />} /> {/* Added Admin route */}
+        <Route path="/whatsapp-verify" element={<WhatsappVerify />} />
+        <Route path="/admin" element={<AdminLogin />} />
         <Route
           path="/admin/dashboard"
           element={

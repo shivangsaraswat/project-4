@@ -10,14 +10,14 @@ const WhatsappVerify: React.FC = () => {
   return (
     <div className="w-full min-h-screen relative overflow-hidden ">
          <>
-      {/* full-viewport fixed background behind navbar and all content */}
+      {/* full-viewport fixed background behind navbar and all content */} 
       <div
         aria-hidden
-        className="fixed inset-0 -z-50 bg-center bg-cover bg-no-repeat"
+        className="fixed inset-0 -z-50 bg-center bg-cover bg-no-repeat" 
         style={{
           backgroundImage: `url(${BG2})`,
-          backgroundAttachment: 'fixed',
-          backgroundPosition: 'center center',
+          backgroundAttachment: 'fixed',      
+          backgroundPosition: 'center center', 
         }}
       />
       <Navbar />
@@ -51,3 +51,5 @@ const WhatsappVerify: React.FC = () => {
 };
 
 export default WhatsappVerify;
+
+ 

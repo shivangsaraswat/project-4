@@ -3,7 +3,7 @@ import { FiClock, FiMapPin, FiChevronRight, FiChevronLeft, FiChevronDown, FiChev
 import Layout from '../components/Layout';
 import { differenceInHours, parseISO } from "date-fns";
 import defaultEventImg from '../assets/default-event.png';
-import Background2 from '../assets/bg-4.png';
+import Background2 from '../assets/Background2.png';
 import TwinkleOverlay from '../components/TwinkleOverlay';
 
 interface Event {
