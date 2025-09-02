@@ -106,6 +106,9 @@ const Navbar = () => {
             <ActiveNavLink to="/events" className="transition">
               Events
             </ActiveNavLink>
+            <ActiveNavLink to="/certificate-verification" className="transition">
+              Certificates
+            </ActiveNavLink>
             <ActiveNavLink to="/whatsapp-verify" className="transition">
               Join WhatsApp
             </ActiveNavLink>
@@ -177,12 +180,15 @@ const Navbar = () => {
             <ActiveNavLink to="/events" className="transition-all duration-200 hover:translate-x-1 text-lg font-bold" onClick={() => setIsOpen(false)}>
               Events
             </ActiveNavLink>
+            <ActiveNavLink to="/certificate-verification" className="transition-all duration-200 hover:translate-x-1 text-lg font-bold" onClick={() => setIsOpen(false)}>
+              Certificates
+            </ActiveNavLink>
             <Link
-              to="/chat-bot"
+              to="/whatsapp-verify"
               className="bg-purple-600/70 hover:bg-purple-600 px-6 py-2 rounded-full text-white transition-colors border border-purple-400/50 shadow-md mt-4 text-lg"
               onClick={() => setIsOpen(false)}
             >
-              Join Us
+              Join WhatsApp
             </Link>
             <button
               className="absolute top-2 right-2 text-white/70 hover:text-white p-2"

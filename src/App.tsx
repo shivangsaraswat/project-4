@@ -9,6 +9,7 @@ import HouseCouncil from './pages/HouseCouncil';
 import Events from './pages/Events';
 import ResourceHub from './pages/ResourceHub';
 import WhatsappVerify from './pages/WhatsappVerify';
+import CertificateVerification from './pages/CertificateVerification';
 import AdminLogin from './adminpages/AdminLogin';
 import AdminDashboard from './adminpages/AdminDashboard';
 import AdminImportantLinks from './adminpages/AdminImportantLinks';
@@ -17,6 +18,7 @@ import AdminEvents from "./adminpages/AdminEvents";
 import AdminSettings from './adminpages/AdminSetting';
 import AdminHouseCouncil from './adminpages/AdminHouseCouncil';
 import AdminTeams from './adminpages/AdminTeams';
+import AdminCertificates from './adminpages/AdminCertificates';
 import { ThemeProvider } from "./components/ThemeProvider";
 
 function App() {
@@ -37,6 +39,7 @@ function App() {
         <Route path="/events" element={<Events />} />
         <Route path="/resource-hub" element={<ResourceHub />} />
         <Route path="/whatsapp-verify" element={<WhatsappVerify />} />
+        <Route path="/certificate-verification" element={<CertificateVerification />} />
         <Route path="/admin" element={<AdminLogin />} />
         <Route
           path="/admin/dashboard"
@@ -57,6 +60,7 @@ function App() {
         <Route path="/admin/settings" element={<AdminSettings />} />
         <Route path="/admin/house-council" element={<AdminHouseCouncil />} /> {/* Added House Council route */}
         <Route path="/admin/teams" element={<AdminTeams />} /> {/* Added Teams route */}
+        <Route path="/admin/certificates" element={<AdminCertificates />} /> {/* Added Certificates route */}
       </Routes>
       <Toaster richColors position="top-right" />
     </ThemeProvider>

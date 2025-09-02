@@ -13,6 +13,7 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  Award,
 } from "lucide-react";
 import { useUser, UserButton } from "@clerk/clerk-react";
 import { Card, CardHeader, CardTitle, CardContent } from "./ui/card"; // Import Card components
@@ -24,6 +25,7 @@ const navLinks = [
   { name: "Teams", route: "/admin/teams", icon: <Users size={20} /> },
   { name: "House Council", route: "/admin/house-council", icon: <Home size={20} /> },
   { name: "Events", route: "/admin/events", icon: <Calendar size={20} /> },
+  { name: "Certificates", route: "/admin/certificates", icon: <Award size={20} /> },
   { name: "Settings", route: "/admin/settings", icon: <Settings size={20} /> },
 ];
 
