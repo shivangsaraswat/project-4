@@ -272,15 +272,15 @@ const AdminEvents: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100">
+    <div className="flex min-h-screen bg-white dark:bg-gray-900">
       <CustomSidebar collapsed={sidebarCollapsed} setCollapsed={setSidebarCollapsed} />
       <main className={`flex-1 flex justify-start items-start py-12 px-2 transition-all duration-500 ${sidebarCollapsed ? "ml-24" : "ml-72"}`}>
         <div className="w-full max-w-7xl">
-          <h1 className="text-3xl font-extrabold mb-8 text-muted-foreground text-left">Events</h1>
+          <h1 className="text-3xl font-extrabold mb-8 text-muted-foreground text-left">Manage Events Pages</h1>
           
           {/* Add/Edit Event Section */}
-          <div className="rounded-2xl border border-border bg-white/80 p-6 sm:p-10 w-full mb-8">
-            <h2 className="text-xl font-bold mb-4 text-muted-foreground">
+          <div className="rounded-2xl border border-border bg-white/80 dark:bg-gray-900 p-6 sm:p-10 w-full mb-8">
+            <h2 className="text-xl font-bold mb-4 text-muted-foreground dark:text-gray-100">
               {section === ""
                 ? "Add / Edit Events"
                 : section === "upcoming"
@@ -296,10 +296,10 @@ const AdminEvents: React.FC = () => {
                     value={section}
                     onValueChange={value => setSection(value as "" | "upcoming" | "past")}
                   >
-                    <SelectTrigger className="w-full p-2 rounded bg-background border border-border text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
+                    <SelectTrigger className="w-full p-2 rounded bg-background dark:bg-gray-800 border border-border dark:border-gray-700 text-muted-foreground dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
                       <SelectValue placeholder="Select event type" />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="dark:bg-gray-900 dark:text-gray-100">
                       <SelectItem value="upcoming">Upcoming Event</SelectItem>
                       <SelectItem value="past">Past Event</SelectItem>
                     </SelectContent>
@@ -310,7 +310,7 @@ const AdminEvents: React.FC = () => {
                 {/* Title & Meet Link */}
                 <div className="flex gap-4">
                   <div className="flex flex-col flex-1">
-                    <Label htmlFor="title" className="mb-1">Event Title</Label>
+                    <Label htmlFor="title" className="mb-1 dark:text-gray-200">Event Title</Label>
                     <Input
                       id="title"
                       name="title"
@@ -325,10 +325,11 @@ const AdminEvents: React.FC = () => {
                       placeholder="Title"
                       required
                       disabled={section === ""}
+                      className="dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                     />
                   </div>
                   <div className="flex flex-col flex-1">
-                    <Label htmlFor="meetLink" className="mb-1">G-Meet Link</Label>
+                    <Label htmlFor="meetLink" className="mb-1 dark:text-gray-200">G-Meet Link</Label>
                     <Input
                       id="meetLink"
                       name="meetLink"
@@ -343,6 +344,7 @@ const AdminEvents: React.FC = () => {
                       placeholder="Meet Link"
                       disabled={section === "" || section === "past"}
                       onClick={section === "past" ? () => handleDisabledFieldClick("Meet Link") : undefined}
+                      className="dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                     />
                   </div>
                 </div>
@@ -350,13 +352,13 @@ const AdminEvents: React.FC = () => {
                 {/* Date, Starting Time, Ending Time, Platform, Category */}
                 <div className="flex gap-4 mt-4">
                   <div className="flex flex-col flex-1">
-                    <Label className="mb-1">Date</Label>
+                    <Label className="mb-1 dark:text-gray-200">Date</Label>
                     <Popover>
                       <PopoverTrigger asChild>
                         <Button
                           variant="outline"
                           data-empty={!form.date}
-                          className="data-[empty=true]:text-muted-foreground w-full justify-start text-left font-normal"
+                          className="data-[empty=true]:text-muted-foreground w-full justify-start text-left font-normal dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                           disabled={section === ""}
                           onClick={() => {
                             if (section === "") {
@@ -370,7 +372,7 @@ const AdminEvents: React.FC = () => {
                             : <span>Pick a date</span>}
                         </Button>
                       </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0">
+                      <PopoverContent className="w-auto p-0 dark:bg-gray-900 dark:text-gray-100">
                         <Calendar
                           mode="single"
                           selected={form.date ? new Date(form.date) : undefined}
@@ -396,7 +398,7 @@ const AdminEvents: React.FC = () => {
                     </Popover>
                   </div>
                   <div className="flex flex-col flex-1">
-                    <Label htmlFor="time" className="mb-1">Starting Time</Label>
+                    <Label htmlFor="time" className="mb-1 dark:text-gray-200">Starting Time</Label>
                     <Input
                       id="time"
                       name="time"
@@ -412,10 +414,11 @@ const AdminEvents: React.FC = () => {
                       placeholder="Starting Time"
                       disabled={section === "" || section === "past"}
                       onClick={section === "past" ? () => handleDisabledFieldClick("Starting Time") : undefined}
+                      className="dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                     />
                   </div>
                   <div className="flex flex-col flex-1">
-                    <Label htmlFor="endTime" className="mb-1">Ending Time</Label>
+                    <Label htmlFor="endTime" className="mb-1 dark:text-gray-200">Ending Time</Label>
                     <Input
                       id="endTime"
                       name="endTime"
@@ -431,10 +434,11 @@ const AdminEvents: React.FC = () => {
                       placeholder="Ending Time"
                       disabled={section === "" || section === "past"}
                       onClick={section === "past" ? () => handleDisabledFieldClick("Ending Time") : undefined}
+                      className="dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                     />
                   </div>
                   <div className="flex flex-col flex-1">
-                    <Label className="mb-1">Platform</Label>
+                    <Label className="mb-1 dark:text-gray-200">Platform</Label>
                     <Select
                       value={form.location || ""}
                       onValueChange={value => {
@@ -446,10 +450,10 @@ const AdminEvents: React.FC = () => {
                       }}
                       disabled={section === ""}
                     >
-                      <SelectTrigger className="w-full p-2 rounded bg-background border border-border text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
+                      <SelectTrigger className="w-full p-2 rounded bg-background dark:bg-gray-800 border border-border dark:border-gray-700 text-muted-foreground dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
                         <SelectValue placeholder="Select platform" />
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent className="dark:bg-gray-900 dark:text-gray-100">
                         <SelectItem value="Google Meet">Google Meet</SelectItem>
                         <SelectItem value="Zoom">Zoom</SelectItem>
                         <SelectItem value="Microsoft Teams">Microsoft Teams</SelectItem>
@@ -459,7 +463,7 @@ const AdminEvents: React.FC = () => {
                     </Select>
                   </div>
                   <div className="flex flex-col flex-1">
-                    <Label className="mb-1">Category</Label>
+                    <Label className="mb-1 dark:text-gray-200">Category</Label>
                     <Select
                       value={form.category || ""}
                       onValueChange={value => {
@@ -471,10 +475,10 @@ const AdminEvents: React.FC = () => {
                       }}
                       disabled={section === ""}
                     >
-                      <SelectTrigger className="w-full p-2 rounded bg-background border border-border text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
+                      <SelectTrigger className="w-full p-2 rounded bg-background dark:bg-gray-800 border border-border dark:border-gray-700 text-muted-foreground dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
                         <SelectValue placeholder="Select category" />
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent className="dark:bg-gray-900 dark:text-gray-100">
                         <SelectItem value="Paradox">Paradox</SelectItem>
                         <SelectItem value="Academics">Academics</SelectItem>
                         <SelectItem value="Student Activity">Student Activity</SelectItem>
@@ -489,7 +493,7 @@ const AdminEvents: React.FC = () => {
                 {/* Poster Upload and Link */}
                 <div className="flex items-center gap-4 mt-4">
                   <div className="flex flex-col flex-1">
-                    <Label className="mb-1">Upload Event Poster</Label>
+                    <Label className="mb-1 dark:text-gray-200">Upload Event Poster</Label>
                     <Input
                       type="file"
                       name="imagePoster"
@@ -503,11 +507,12 @@ const AdminEvents: React.FC = () => {
                       }}
                       placeholder="Upload poster thumbnail"
                       disabled={section === ""}
+                      className="dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                     />
                   </div>
-                  <span className="mx-2 font-semibold text-muted-foreground">or</span>
+                  <span className="mx-2 font-semibold text-muted-foreground dark:text-gray-300">or</span>
                   <div className="flex flex-col flex-1">
-                    <Label className="mb-1">Paste Event Poster URL</Label>
+                    <Label className="mb-1 dark:text-gray-200">Paste Event Poster URL</Label>
                     <Input
                       name="imageUrl"
                       value={form.imageUrl || ""}
@@ -520,13 +525,14 @@ const AdminEvents: React.FC = () => {
                       }}
                       placeholder="Paste image link (URL)"
                       disabled={section === ""}
+                      className="dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                     />
                   </div>
                 </div>
 
                 {/* Description */}
                 <div className="flex flex-col mt-4">
-                  <Label className="mb-1">Description</Label>
+                  <Label className="mb-1 dark:text-gray-200">Description</Label>
                   <Textarea
                     name="description"
                     value={form.description || ""}
@@ -540,6 +546,7 @@ const AdminEvents: React.FC = () => {
                     placeholder="Description"
                     rows={2}
                     disabled={section === ""}
+                    className="dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                   />
                 </div>
               </div>
@@ -555,7 +562,7 @@ const AdminEvents: React.FC = () => {
                   <Button
                     type="button"
                     variant="outline"
-                    className="bg-muted text-muted-foreground hover:bg-gray-200 px-4 py-2 rounded font-semibold shadow transition"
+                    className="bg-muted text-muted-foreground dark:bg-gray-800 dark:text-gray-100 hover:bg-gray-200 px-4 py-2 rounded font-semibold shadow transition"
                     onClick={() => { setForm(defaultForm); setEditingId(null); }}
                     disabled={section === ""}
                   >
@@ -569,27 +576,27 @@ const AdminEvents: React.FC = () => {
           <Separator className="my-8" />
 
           {/* Upcoming Events Table */}
-          <div className="rounded-2xl border border-border bg-white/80 p-6 sm:p-10 w-full mb-8 animate-fade-in-up">
-            <h2 className="text-xl font-bold mb-4 text-muted-foreground">Upcoming Events</h2>
-            <Table className="w-full">
-              <TableCaption>Manage your upcoming events below. Toggle visibility to show/hide on website.</TableCaption>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Title</TableHead>
-                  <TableHead>Date</TableHead>
-                  <TableHead>Time</TableHead> {/* Add this */}
-                  <TableHead>Location</TableHead>
-                  <TableHead>Description</TableHead>
-                  <TableHead>Category</TableHead>
-                  <TableHead>Added By</TableHead> {/* Add this */}
-                  <TableHead style={{ width: 90, minWidth: 90 }} className="text-center">Visible</TableHead>
-                  <TableHead style={{ width: 140, minWidth: 140 }}>Actions</TableHead>
+          <div className="rounded-2xl border border-border bg-white/80 dark:bg-gray-900 p-6 sm:p-10 w-full mb-8 animate-fade-in-up">
+            <h2 className="text-xl font-bold mb-4 text-muted-foreground dark:text-gray-100">Upcoming Events</h2>
+            <Table className="w-full dark:bg-gray-900 dark:text-gray-100">
+              <TableCaption className="dark:text-gray-400">Manage your upcoming events below. Toggle visibility to show/hide on website.</TableCaption>
+              <TableHeader className="dark:bg-gray-800">
+                <TableRow className="dark:bg-gray-800">
+                  <TableHead className="dark:text-gray-300">Title</TableHead>
+                  <TableHead className="dark:text-gray-300">Date</TableHead>
+                  <TableHead className="dark:text-gray-300">Time</TableHead>
+                  <TableHead className="dark:text-gray-300">Location</TableHead>
+                  <TableHead className="dark:text-gray-300">Description</TableHead>
+                  <TableHead className="dark:text-gray-300">Category</TableHead>
+                  <TableHead className="dark:text-gray-300">Added By</TableHead>
+                  <TableHead style={{ width: 90, minWidth: 90 }} className="text-center dark:text-gray-300">Visible</TableHead>
+                  <TableHead style={{ width: 140, minWidth: 140 }} className="dark:text-gray-300">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {upcomingEvents.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
+                  <TableRow className="dark:bg-gray-900">
+                    <TableCell colSpan={6} className="text-center text-muted-foreground dark:text-gray-400 py-8">
                       No upcoming events found.
                     </TableCell>
                   </TableRow>
@@ -694,27 +701,27 @@ const AdminEvents: React.FC = () => {
           </div>
 
           {/* Past Events Table */}
-          <div className="rounded-2xl border border-border bg-white/80 p-6 sm:p-10 w-full animate-fade-in-up delay-150">
-            <h2 className="text-xl font-bold mb-4 text-muted-foreground">Past Events</h2>
-            <Table className="w-full">
-              <TableCaption>Manage your past events below. Toggle visibility to show/hide on website.</TableCaption>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Title</TableHead>
-                  <TableHead>Date</TableHead>
-                  <TableHead>Time</TableHead> {/* Add this */}
-                  <TableHead>Location</TableHead>
-                  <TableHead>Description</TableHead>
-                  <TableHead>Category</TableHead>
-                  <TableHead>Added By</TableHead> {/* Add this */}
-                  <TableHead style={{ width: 90, minWidth: 90 }} className="text-center">Visible</TableHead>
-                  <TableHead style={{ width: 140, minWidth: 140 }}>Actions</TableHead>
+          <div className="rounded-2xl border border-border bg-white/80 dark:bg-gray-900 p-6 sm:p-10 w-full animate-fade-in-up delay-150">
+            <h2 className="text-xl font-bold mb-4 text-muted-foreground dark:text-gray-100">Past Events</h2>
+            <Table className="w-full dark:bg-gray-900 dark:text-gray-100">
+              <TableCaption className="dark:text-gray-400">Manage your past events below. Toggle visibility to show/hide on website.</TableCaption>
+              <TableHeader className="dark:bg-gray-800">
+                <TableRow className="dark:bg-gray-800">
+                  <TableHead className="dark:text-gray-300">Title</TableHead>
+                  <TableHead className="dark:text-gray-300">Date</TableHead>
+                  <TableHead className="dark:text-gray-300">Time</TableHead>
+                  <TableHead className="dark:text-gray-300">Location</TableHead>
+                  <TableHead className="dark:text-gray-300">Description</TableHead>
+                  <TableHead className="dark:text-gray-300">Category</TableHead>
+                  <TableHead className="dark:text-gray-300">Added By</TableHead>
+                  <TableHead style={{ width: 90, minWidth: 90 }} className="text-center dark:text-gray-300">Visible</TableHead>
+                  <TableHead style={{ width: 140, minWidth: 140 }} className="dark:text-gray-300">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {pastEvents.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
+                  <TableRow className="dark:bg-gray-900">
+                    <TableCell colSpan={6} className="text-center text-muted-foreground dark:text-gray-400 py-8">
                       No past events found.
                     </TableCell>
                   </TableRow>

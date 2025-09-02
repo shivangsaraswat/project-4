@@ -44,16 +44,15 @@ const glassToast = (message: string, type: "success" | "error" | "info" = "info"
 };
 
 const regionOptions = [
-  "North Zone",
-  "South Zone",
-  "West Zone",
-  "East Zone",
-  "Central Zone",
-  "Northeast Zone",
-  "Punjab Region",
-  "Kerala Region",
-  "Gujarat Region",
-  "Rajasthan Region"
+  "Chennai Region",
+  "Kolkata Region",
+  "Bengaluru Region",
+  "Patna Region",
+  "Delhi Region",
+  "Hyderabad Region",
+  "Mumbai Region",
+  "Chandigarh Region",
+  "Lucknow Region"
 ];
 
 const AdminHouseCouncil: React.FC = () => {
@@ -206,16 +205,16 @@ const AdminHouseCouncil: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-white">
+    <div className="flex min-h-screen bg-white dark:bg-gray-900">
       <CustomSidebar collapsed={sidebarCollapsed} setCollapsed={setSidebarCollapsed} />
       <main className={`flex-1 flex justify-start items-start py-12 px-2 transition-all duration-500 ${sidebarCollapsed ? "ml-24" : "ml-72"}`}>
         <div className="w-full max-w-7xl">
-          <h1 className="text-3xl font-extrabold mb-8 text-muted-foreground text-left">Manage House Council Page</h1>
-          
+          <h1 className="text-3xl font-extrabold mb-8 text-muted-foreground dark:text-gray-100 text-left">
+            Manage House Council Page
+          </h1>
           {/* House Council Form */}
-          <Card className="p-6 mb-8 rounded-2xl border border-border bg-white/80">
-            {/* Heading */}
-            <h2 className="text-xl font-bold mb-4 text-muted-foreground">
+          <Card className="p-6 mb-8 rounded-2xl border border-border bg-white/80 dark:bg-gray-900 shadow-lg">
+            <h2 className="text-xl font-bold mb-4 text-muted-foreground dark:text-gray-100">
               {mode === "regionalCoordinators"
                 ? "Add Member for Regional Coordinator"
                 : mode === "houseCouncil"
@@ -243,6 +242,7 @@ const AdminHouseCouncil: React.FC = () => {
                     value={rcForm.name}
                     onChange={e => setRcForm({ ...rcForm, name: e.target.value })}
                     required
+                    className="dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                   />
                   <Select
                     value={rcForm.region}
@@ -262,6 +262,7 @@ const AdminHouseCouncil: React.FC = () => {
                     placeholder="Image URL"
                     value={rcForm.image}
                     onChange={e => setRcForm({ ...rcForm, image: e.target.value })}
+                    className="dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                   />
                   <Input
                     placeholder="Email"
@@ -269,6 +270,7 @@ const AdminHouseCouncil: React.FC = () => {
                     value={rcForm.email}
                     onChange={e => setRcForm({ ...rcForm, email: e.target.value })}
                     required
+                    className="dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                   />
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
@@ -276,7 +278,7 @@ const AdminHouseCouncil: React.FC = () => {
                     placeholder="Description"
                     value={rcForm.description}
                     onChange={e => setRcForm({ ...rcForm, description: e.target.value })}
-                    className="md:col-span-4 min-h-[60px]"
+                    className="md:col-span-4 min-h-[60px] dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                     disabled
                   />
                 </div>
@@ -296,6 +298,7 @@ const AdminHouseCouncil: React.FC = () => {
                     value={hcForm.name}
                     onChange={e => setHcForm({ ...hcForm, name: e.target.value })}
                     required
+                    className="dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                   />
                   <Select
                     value={hcForm.position}
@@ -308,13 +311,14 @@ const AdminHouseCouncil: React.FC = () => {
                     <SelectContent>
                       <SelectItem value="House Secretary">House Secretary</SelectItem>
                       <SelectItem value="Deputy Secretary">Deputy Secretary</SelectItem>
-                      <SelectItem value="Harshita Dudeja">Web Admin</SelectItem>
+                      <SelectItem value="Web Admin">Web Admin</SelectItem>
                     </SelectContent>
                   </Select>
                   <Input
                     placeholder="Image URL"
                     value={hcForm.image}
                     onChange={e => setHcForm({ ...hcForm, image: e.target.value })}
+                    className="dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                   />
                   <Input
                     placeholder="Email"
@@ -322,6 +326,7 @@ const AdminHouseCouncil: React.FC = () => {
                     value={hcForm.email}
                     onChange={e => setHcForm({ ...hcForm, email: e.target.value })}
                     required
+                    className="dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                   />
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
@@ -329,7 +334,7 @@ const AdminHouseCouncil: React.FC = () => {
                     placeholder="Description"
                     value={hcForm.description}
                     onChange={e => setHcForm({ ...hcForm, description: e.target.value })}
-                    className="md:col-span-4 min-h-[60px]"
+                    className="md:col-span-4 min-h-[60px] dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                     required
                   />
                 </div>
@@ -354,6 +359,7 @@ const AdminHouseCouncil: React.FC = () => {
                     value={rcForm.name}
                     onChange={e => setRcForm({ ...rcForm, name: e.target.value })}
                     required
+                    className="dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                   />
                   <Select
                     value={rcForm.region}
@@ -373,6 +379,7 @@ const AdminHouseCouncil: React.FC = () => {
                     placeholder="Image URL"
                     value={rcForm.image}
                     onChange={e => setRcForm({ ...rcForm, image: e.target.value })}
+                    className="dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                   />
                   <Input
                     placeholder="Email"
@@ -380,6 +387,7 @@ const AdminHouseCouncil: React.FC = () => {
                     value={rcForm.email}
                     onChange={e => setRcForm({ ...rcForm, email: e.target.value })}
                     required
+                    className="dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                   />
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
@@ -387,7 +395,7 @@ const AdminHouseCouncil: React.FC = () => {
                     placeholder="Description"
                     value={rcForm.description}
                     onChange={e => setRcForm({ ...rcForm, description: e.target.value })}
-                    className="md:col-span-4 min-h-[60px]"
+                    className="md:col-span-4 min-h-[60px] dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
                     disabled
                   />
                 </div>
@@ -406,23 +414,23 @@ const AdminHouseCouncil: React.FC = () => {
             )}
           </Card>
           {/* House Council Table */}
-          <Card className="p-6 rounded-2xl border border-border bg-white/80">
-            <h2 className="text-xl font-bold mb-4 text-muted-foreground">House Leadership</h2>
+          <Card className="p-6 rounded-2xl border border-border bg-white/80 dark:bg-gray-900 shadow-lg">
+            <h2 className="text-xl font-bold mb-4 text-muted-foreground dark:text-gray-100">House Leadership</h2>
             {hcLoading ? (
               <div className="flex items-center gap-2 text-muted-foreground">
                 <Loader2 className="animate-spin" /> Loading...
               </div>
             ) : (
-              <Table className="w-full">
-                <TableCaption>Manage your council members. Drag to reorder, edit, or delete.</TableCaption>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Position</TableHead>
-                    <TableHead>Image</TableHead>
-                    <TableHead>Description</TableHead>
-                    <TableHead>Email</TableHead>
-                    <TableHead style={{ width: 140, minWidth: 140 }}>Actions</TableHead>
+              <Table className="w-full dark:bg-gray-900 dark:text-gray-100">
+                <TableCaption className="dark:text-gray-400">Manage your council members. Drag to reorder, edit, or delete.</TableCaption>
+                <TableHeader className="dark:bg-gray-800">
+                  <TableRow className="dark:bg-gray-800">
+                    <TableHead className="dark:text-gray-300">Name</TableHead>
+                    <TableHead className="dark:text-gray-300">Position</TableHead>
+                    <TableHead className="dark:text-gray-300">Image</TableHead>
+                    <TableHead className="dark:text-gray-300">Description</TableHead>
+                    <TableHead className="dark:text-gray-300">Email</TableHead>
+                    <TableHead style={{ width: 140, minWidth: 140 }} className="dark:text-gray-300">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -524,23 +532,23 @@ const AdminHouseCouncil: React.FC = () => {
             )}
           </Card>
           {/* Regional Coordinators Table */}
-          <Card className="p-6 rounded-2xl border border-border bg-white/80 mt-8">
-            <h2 className="text-xl font-bold mb-4 text-muted-foreground">Regional Coordinators</h2>
+          <Card className="p-6 rounded-2xl border border-border bg-white/80 dark:bg-gray-900 shadow-lg mt-8">
+            <h2 className="text-xl font-bold mb-4 text-muted-foreground dark:text-gray-100">Regional Coordinators</h2>
             {rcLoading ? (
               <div className="flex items-center gap-2 text-muted-foreground">
                 <Loader2 className="animate-spin" /> Loading...
               </div>
             ) : (
-              <Table className="w-full">
-                <TableCaption>Manage your regional coordinators. Drag to reorder, edit, or delete.</TableCaption>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Region</TableHead>
-                    <TableHead>Image</TableHead>
-                    <TableHead>Description</TableHead>
-                    <TableHead>Email</TableHead>
-                    <TableHead style={{ width: 140, minWidth: 140 }}>Actions</TableHead>
+              <Table className="w-full dark:bg-gray-900 dark:text-gray-100">
+                <TableCaption className="dark:text-gray-400">Manage your regional coordinators. Drag to reorder, edit, or delete.</TableCaption>
+                <TableHeader className="dark:bg-gray-800">
+                  <TableRow className="dark:bg-gray-800">
+                    <TableHead className="dark:text-gray-300">Name</TableHead>
+                    <TableHead className="dark:text-gray-300">Region</TableHead>
+                    <TableHead className="dark:text-gray-300">Image</TableHead>
+                    <TableHead className="dark:text-gray-300">Description</TableHead>
+                    <TableHead className="dark:text-gray-300">Email</TableHead>
+                    <TableHead style={{ width: 140, minWidth: 140 }} className="dark:text-gray-300">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>

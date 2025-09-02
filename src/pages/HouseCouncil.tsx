@@ -56,7 +56,7 @@ const HouseCouncil = () => {
       {/* Main Content */}
       <div className="relative z-[2]">
         <Layout bgImage={null}>
-          <div className="py-6 px-3 sm:px-4 md:px-6 lg:px-8">
+          <div className="flex-1 max-w-full sm:max-w-2xl md:max-w-4xl lg:max-w-5xl mx-auto px-6 py-12">
             {/* Header Section */}
             <motion.div 
               className="text-center mb-8 sm:mb-10"
@@ -142,8 +142,9 @@ const HouseCouncil = () => {
                 ))}
               </div>
             </div>
-
+           </div>
             {/* Regional Coordinators Section */}
+               <div className="flex-1 max-w-full sm:max-w-2xl md:max-w-4xl lg:max-w-5xl mx-auto px-6 py-12">
             <motion.div
               className="mt-12 sm:mt-16 md:mt-20 -mx-3 sm:-mx-4 md:-mx-6 lg:-mx-8"
               initial={{ opacity: 0, y: 30 }}
@@ -151,6 +152,7 @@ const HouseCouncil = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
             >
               {/* Regional Coordinators Header */}
+            
               <div className="text-center mb-8 sm:mb-10 px-3 sm:px-4 md:px-6 lg:px-8">
                 <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4">
                   Regional Coordinators
@@ -161,9 +163,9 @@ const HouseCouncil = () => {
                 </p>
               </div>
 
-              {/* Regional Coordinators Grid - Remove horizontal padding for edge-to-edge layout */}
-              <div className="w-full">
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-6 sm:gap-8 md:gap-10 lg:gap-12 xl:gap-8">
+              {/* Regional Coordinators Grid */}
+              <div className="w-full px-2 xl:px-12">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-7 sm:gap-8 md:gap-10 lg:gap-12 xl:gap-8">
                   {regionalCoordinators.map((coordinator, index) => (
                     <motion.div
                       key={coordinator.id}
@@ -181,7 +183,7 @@ const HouseCouncil = () => {
                       {/* Regional Coordinator Card */}
                       <div className={`bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 overflow-hidden transition-all duration-300 ${hoveredCoordinator === coordinator.id ? 'border-orange-500/30 bg-white/8' : ''}`}>
                         {/* Profile Image */}
-                        <div className="p-4 pb-3">
+                        <div className="p-3 pb-3">
                           <div className="relative h-64 sm:h-60 md:h-56 lg:h-60 xl:h-64 w-full">
                             <div className={`w-full h-full rounded-2xl overflow-hidden shadow-2xl transition-all duration-500 ${hoveredCoordinator === coordinator.id ? 'shadow-3xl' : ''}`}>
                               <div className="relative w-full h-full">
@@ -230,12 +232,14 @@ const HouseCouncil = () => {
                           </div>
                         </div>
                       </div>
+                        
                     </motion.div>
+                    
                   ))}
                 </div>
               </div>
             </motion.div>
-          </div>
+      </div>
         </Layout>
       </div>
     </div>

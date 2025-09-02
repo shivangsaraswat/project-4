@@ -9,18 +9,21 @@ import HouseCouncil from './pages/HouseCouncil';
 import Events from './pages/Events';
 import ResourceHub from './pages/ResourceHub';
 import WhatsappVerify from './pages/WhatsappVerify';
+import CertificateVerification from './pages/CertificateVerification';
 import AdminLogin from './adminpages/AdminLogin';
 import AdminDashboard from './adminpages/AdminDashboard';
 import AdminImportantLinks from './adminpages/AdminImportantLinks';
 import AdminResourceHub from './adminpages/AdminResourceHub';
 import AdminEvents from "./adminpages/AdminEvents";
-import AdminSettings from './adminpages/AdminSetting'; // Import your settings page
+import AdminSettings from './adminpages/AdminSetting';
 import AdminHouseCouncil from './adminpages/AdminHouseCouncil';
 import AdminTeams from './adminpages/AdminTeams';
+import AdminCertificates from './adminpages/AdminCertificates';
+import { ThemeProvider } from "./components/ThemeProvider";
 
 function App() {
   return (
-    <>
+    <ThemeProvider>
       <Routes>
         {/* Default route (Landing Page) */}
         <Route path="/home" element={<LandingPage />} />
@@ -28,17 +31,16 @@ function App() {
         {/* Redirect from root to home */}
         <Route path="/" element={<Navigate replace to="/home" />} />
 
-        {/* Other routes */}
+        {/* routes */}
         <Route path="/about" element={<About/>} />
         <Route path="/imp-links" element={<ImpLinks />} />
-        
-        {/* New routes */}
         <Route path="/teams" element={<Teams />} />
         <Route path="/house-council" element={<HouseCouncil />} />
         <Route path="/events" element={<Events />} />
         <Route path="/resource-hub" element={<ResourceHub />} />
-        <Route path="/whatsapp-verify" element={<WhatsappVerify />} /> {/* Added route */}
-        <Route path="/admin" element={<AdminLogin />} /> {/* Added Admin route */}
+        <Route path="/whatsapp-verify" element={<WhatsappVerify />} />
+        <Route path="/certificate-verification" element={<CertificateVerification />} />
+        <Route path="/admin" element={<AdminLogin />} />
         <Route
           path="/admin/dashboard"
           element={
@@ -58,9 +60,10 @@ function App() {
         <Route path="/admin/settings" element={<AdminSettings />} />
         <Route path="/admin/house-council" element={<AdminHouseCouncil />} /> {/* Added House Council route */}
         <Route path="/admin/teams" element={<AdminTeams />} /> {/* Added Teams route */}
+        <Route path="/admin/certificates" element={<AdminCertificates />} /> {/* Added Certificates route */}
       </Routes>
       <Toaster richColors position="top-right" />
-    </>
+    </ThemeProvider>
   );
 }
 

@@ -1,5 +1,37 @@
 [
   {
+    "name": "Lakshya parakh",
+    "region": "Patna Region",
+    "image": "https://res.cloudinary.com/dogq9gvo8/image/upload/v1754906110/erasebg-transformed_3_-_Edited_-_Edited_-_Edited_d5zgj6.png",
+    "description": "",
+    "email": "24f3004344@ds.study.iitm.ac.in",
+    "id": 5
+  },
+  {
+    "name": "Konark Garg ",
+    "region": "Bengaluru Region",
+    "image": "https://res.cloudinary.com/dogq9gvo8/image/upload/v1754905501/erasebg-transformed_2_-_Edited_-_Edited_optimized_10000_e12iud.png",
+    "description": "",
+    "email": "24f3004810@ds.study.iitm.ac.in",
+    "id": 4
+  },
+  {
+    "name": "Adrija De ",
+    "region": "Kolkata Region",
+    "image": "https://res.cloudinary.com/dogq9gvo8/image/upload/v1754904887/erasebg-transformed_1_-_Edited_-_Edited_ttxxq7.png",
+    "description": "",
+    "email": "23f2004791@ds.study.iitm.ac.in",
+    "id": 3
+  },
+  {
+    "name": "Abinesh K",
+    "region": "Chennai Region",
+    "image": "https://res.cloudinary.com/dogq9gvo8/image/upload/v1754904340/erasebg-transformed_-_Edited_zwjiks.png",
+    "description": "",
+    "email": "24f3002060@ds.study.iitm.ac.in",
+    "id": 2
+  },
+  {
     "name": "zxczx",
     "region": "West Zone",
     "image": "xzczc",
