@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Trash2, Download, Eye } from 'lucide-react';
 import CustomSidebar from '../components/CustomSidebar';
 import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from '../components/ui/select';
 import { generateCertificatePDF, generateCertificatePDFBlob } from '../utils/pdfGenerator';
@@ -746,6 +747,34 @@ const AdminCertificates: React.FC = () => {
     } catch (error) {
       console.error('Error updating certificate status:', error);
       alert('Error updating certificate status. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const deleteCertificate = async (id: string) => {
+    if (!confirm('Are you sure you want to delete this certificate? This action cannot be undone.')) {
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const response = await fetch(`http://localhost:5050/api/certificates/${id}`, {
+        method: 'DELETE',
+      });
+
+      if (response.ok) {
+        console.log('Certificate deleted successfully');
+        await fetchCertificates();
+        alert('Certificate deleted successfully!');
+      } else {
+        const error = await response.json();
+        console.error('Error deleting certificate:', error);
+        alert(`Error deleting certificate: ${error.error || 'Unknown error'}`);
+      }
+    } catch (error) {
+      console.error('Error deleting certificate:', error);
+      alert('Error deleting certificate. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -2141,8 +2170,6 @@ const AdminCertificates: React.FC = () => {
                                 <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Certificate ID</th>
                                 <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Template</th>
                                 <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Recipient</th>
-                                <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Position</th>
-                                <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Tenure</th>
                                 <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Status</th>
                                 <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Issue Date</th>
                                 <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Actions</th>
@@ -2161,20 +2188,11 @@ const AdminCertificates: React.FC = () => {
                                     <div className="text-sm text-gray-700">{certificate.recipientEmail || 'N/A'}</div>
                                   </td>
                                   <td className="px-4 py-3 align-top">
-                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                                      {certificate.position || 'N/A'}
-                                    </span>
-                                  </td>
-                                  <td className="px-4 py-3 align-top">
-                                    <span className="text-sm font-medium text-gray-900">{certificate.tenure || 'N/A'}</span>
-                                  </td>
-                                  <td className="px-4 py-3 align-top">
                                     <span className={`px-3 py-1 rounded-full text-xs font-semibold border ${getStatusColor(certificate.status || 'unknown')}`}>{certificate.status || 'unknown'}</span>
                                   </td>
                                   <td className="px-4 py-3 align-top text-sm text-gray-900">{certificate.issueDate ? new Date(certificate.issueDate).toLocaleDateString() : 'N/A'}</td>
                                   <td className="px-4 py-3 align-top">
                                     <div className="flex items-center gap-3">
-                                      <button onClick={() => updateCertificateStatus(certificate.id, 'revoked')} className="text-red-600 hover:text-red-800 text-sm font-medium" disabled={certificate.status === 'revoked'}>Revoke</button>
                                       <button 
                                         onClick={() => {
                                           // Create a preview template with the final placeholder configuration
@@ -2197,16 +2215,26 @@ const AdminCertificates: React.FC = () => {
                                             setPreviewTemplate(previewTemplate);
                                           }
                                         }}
-                                        className="text-purple-600 hover:text-purple-800 text-sm font-medium"
+                                        className="text-purple-600 hover:text-purple-800 p-1 rounded hover:bg-purple-50 transition-colors"
+                                        title="Preview certificate"
                                       >
-                                        Preview
+                                        <Eye size={16} />
                                       </button>
                                       <button 
                                         onClick={() => downloadCertificatePdf(certificate)}
                                         disabled={isGeneratingPdf === certificate.id}
-                                        className="text-blue-600 hover:text-blue-800 text-sm font-medium disabled:opacity-50"
+                                        className="text-blue-600 hover:text-blue-800 p-1 rounded hover:bg-blue-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                        title={isGeneratingPdf === certificate.id ? 'Generating PDF...' : 'Download PDF'}
                                       >
-                                        {isGeneratingPdf === certificate.id ? 'Generating...' : 'Download PDF'}
+                                        <Download size={16} />
+                                      </button>
+                                      <button
+                                        onClick={() => deleteCertificate(certificate.id)}
+                                        disabled={isLoading}
+                                        className="text-red-600 hover:text-red-800 p-1 rounded hover:bg-red-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                        title="Delete certificate"
+                                      >
+                                        <Trash2 size={16} />
                                       </button>
                                     </div>
                                   </td>
@@ -2215,7 +2243,7 @@ const AdminCertificates: React.FC = () => {
 
                               {filteredCertificates.length === 0 && (
                                 <tr>
-                                  <td colSpan={8} className="text-center py-8 text-gray-600">No certificates found.</td>
+                                  <td colSpan={6} className="text-center py-8 text-gray-600">No certificates found.</td>
                                 </tr>
                               )}
                             </tbody>

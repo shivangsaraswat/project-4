@@ -569,6 +569,26 @@ app.patch('/api/certificates/:id', async (req, res) => {
   }
 });
 
+// Delete certificate
+app.delete('/api/certificates/:id', async (req, res) => {
+  try {
+    const id = String(req.params.id || '').trim();
+    if (!id) return res.status(400).json({ error: 'Certificate ID is required' });
+
+    const { error } = await supabaseAdmin
+      .from('certificates')
+      .delete()
+      .eq('id', id);
+
+    if (error) throw error;
+
+    res.json({ success: true, message: 'Certificate deleted successfully' });
+  } catch (err) {
+    console.error('Delete certificate error', err);
+    res.status(500).json({ error: err.message || err });
+  }
+});
+
 // Generate PDF for certificate
 app.get('/api/certificates/:id/generate-pdf', async (req, res) => {
   try {
