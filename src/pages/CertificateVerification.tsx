@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Layout from '../components/Layout';
 import Footer from '../components/ui/Footer';
-import { generateCertificatePDF } from '../utils/pdfGenerator';
 
 interface Certificate {
   id: string;
@@ -39,7 +38,7 @@ const CertificateVerification: React.FC = () => {
 
   const handleVerification = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!certificateId.trim()) {
       setError('Please enter a certificate ID');
       return;
@@ -53,16 +52,19 @@ const CertificateVerification: React.FC = () => {
       if (certificatesData[certificateId]) {
         setCertificate(certificatesData[certificateId]);
         setIsVerified(true);
+        setIsLoading(false);
         return;
       }
 
-      // If not found locally, try the backend API
-      const response = await fetch(`http://localhost:5050/api/certificates/verify/${certificateId}`);
-      
+      // If not found locally, call the backend certificate endpoint
+      const response = await fetch(`http://localhost:5050/api/certificates/${encodeURIComponent(certificateId)}`);
+
       if (response.ok) {
         const data = await response.json();
-        setCertificate(data.certificate);
-        setIsVerified(data.isValid);
+        // Server returns the mapped certificate object directly
+        setCertificate(data);
+        // mark as verified only if status is valid
+        setIsVerified(data.status === 'valid');
       } else if (response.status === 404) {
         setError('Certificate not found. Please check the ID and try again.');
         setCertificate(null);
@@ -70,8 +72,8 @@ const CertificateVerification: React.FC = () => {
       } else {
         throw new Error('Verification service unavailable');
       }
-    } catch (error) {
-      console.error('Verification error:', error);
+    } catch (err) {
+      console.error('Verification error:', err);
       setError('Unable to verify certificate. Please try again later.');
       setCertificate(null);
       setIsVerified(false);
@@ -82,34 +84,29 @@ const CertificateVerification: React.FC = () => {
 
   const downloadCertificatePdf = async () => {
     if (!certificate) return;
-    
+
     setIsDownloadingPdf(true);
     try {
-      // Fetch additional certificate data from backend
-      const response = await fetch(`http://localhost:5050/api/certificates/${certificate.id}`);
-      if (!response.ok) throw new Error('Failed to fetch certificate details');
-      
-      const certData = await response.json();
-      
-      // Fetch template data
-      const templateResponse = await fetch(`http://localhost:5050/api/templates/${certData.templateId}`);
-      if (!templateResponse.ok) throw new Error('Failed to fetch template details');
-      
-      const templateData = await templateResponse.json();
+      // Call the backend PDF generation endpoint
+      const response = await fetch(`http://localhost:5050/api/certificates/${certificate.id}/generate-pdf`);
 
-      const certificateData = {
-        recipientName: certData.recipientName,
-        position: certData.position,
-        tenure: certData.tenure,
-        certificateId: certData.id,
-        description: templateData.description
-          .replace(/{position}/g, certData.position)
-          .replace(/{tenure}/g, certData.tenure),
-        templateImageUrl: templateData.templateImageUrl,
-        placeholders: certData.finalPlaceholders || templateData.placeholders
-      };
+      if (!response.ok) {
+        throw new Error(`Failed to generate PDF: ${response.status} ${response.statusText}`);
+      }
 
-      await generateCertificatePDF(certificateData, `certificate-${certificate.id}.pdf`);
+      // Get the PDF as a blob
+      const pdfBlob = await response.blob();
+
+      // Create a download link and trigger download
+      const url = window.URL.createObjectURL(pdfBlob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `certificate-${certificate.id}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+
     } catch (error) {
       console.error('Error downloading PDF:', error);
       alert('Failed to download PDF. Please try again.');
@@ -215,7 +212,7 @@ const CertificateVerification: React.FC = () => {
                   {certificate && isVerified ? (
                     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="p-1 rounded-3xl bg-gradient-to-br from-white to-white/70 shadow-[0_8px_30px_rgba(15,15,15,0.08)]">
                       <div className={`rounded-2xl overflow-hidden border border-gray-100 bg-white`}>
-                        <div className={`p-6 bg-gradient-to-r ${getCertificateTypeColor(certificate.certificateType)} text-white`}> 
+                        <div className={`p-6 bg-gradient-to-r ${getCertificateTypeColor(certificate.certificateType)} text-white`}>
                           <div className="flex items-center justify-between">
                             <div>
                               <div className="flex items-center gap-3">
@@ -259,7 +256,7 @@ const CertificateVerification: React.FC = () => {
                             </div>
 
                             <div className="flex gap-2">
-                              <button 
+                              <button
                                 onClick={downloadCertificatePdf}
                                 disabled={isDownloadingPdf}
                                 className="px-3 py-1 rounded-lg bg-white border border-gray-100 text-sm text-gray-700 shadow-sm hover:shadow disabled:opacity-50"
@@ -291,7 +288,7 @@ const CertificateVerification: React.FC = () => {
                     <motion.div initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} className="space-y-6">
                       <div className="p-6 bg-white/80 border border-white/30 rounded-2xl shadow-md">
                         <h2 className="text-2xl font-bold text-gray-900 mb-4">Certificate Details</h2>
-                        
+
                         <div className="space-y-4">
                           <div className="grid grid-cols-2 gap-4">
                             <div>
@@ -303,7 +300,7 @@ const CertificateVerification: React.FC = () => {
                               <div className="font-semibold text-gray-900">{certificate.eventName}</div>
                             </div>
                           </div>
-                          
+
                           <div className="grid grid-cols-2 gap-4">
                             <div>
                               <div className="text-sm text-gray-600 mb-1">Issue Date</div>
@@ -329,11 +326,11 @@ const CertificateVerification: React.FC = () => {
                         </div>
 
                         <div className="mt-6 pt-6 border-t border-gray-100 flex justify-center">
-                          <button 
+                          <button
                             onClick={downloadCertificatePdf}
                             disabled={isDownloadingPdf}
                             className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 px-6 rounded-xl font-semibold hover:shadow-lg transition-transform disabled:opacity-50"
-                          > 
+                          >
                             {isDownloadingPdf ? (
                               <>
                                 <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">
