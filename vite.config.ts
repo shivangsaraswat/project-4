@@ -12,6 +12,15 @@ export default defineConfig({
     },
     optimizeDeps: {
       exclude: ['lucide-react'],
+      include: ['fabric']
+    },
+    define: {
+      global: 'globalThis',
+    },
+    build: {
+      commonjsOptions: {
+        include: [/fabric/, /node_modules/]
+      }
     },
     server: {
       proxy: {

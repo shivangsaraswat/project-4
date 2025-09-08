@@ -18,7 +18,7 @@ const ActiveNavLink: React.FC<Props> = ({
       {...rest}
       // don't modify color or font-size here — use the className passed in from where this component is used
       className={({ isActive }) =>
-        `${className} ${isActive ? '' : 'text-white hover:text-purple-400'}`.trim()
+        `${className}`.trim()
       }
     >
       {({ isActive }: { isActive: boolean }) =>

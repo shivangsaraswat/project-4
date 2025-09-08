@@ -4,6 +4,7 @@ import { Trash2, Download, Eye } from 'lucide-react';
 import CustomSidebar from '../components/CustomSidebar';
 import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from '../components/ui/select';
 import { generateCertificatePDF, generateCertificatePDFBlob } from '../utils/pdfGenerator';
+import * as fabric from 'fabric';
 
 interface PlaceholderConfig {
   id: string;
@@ -106,6 +107,13 @@ const AdminCertificates: React.FC = () => {
   const [templatePreviewUrl, setTemplatePreviewUrl] = useState<string | null>(null);
   const [editingTemplateId, setEditingTemplateId] = useState<string | null>(null);
   const [previewTemplate, setPreviewTemplate] = useState<CertificateTemplate | null>(null);
+  
+  // Fabric.js Canvas State
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const fabricCanvasRef = useRef<fabric.Canvas | null>(null);
+  const [selectedFabricObject, setSelectedFabricObject] = useState<fabric.Object | null>(null);
+  const [isCanvasInitialized, setIsCanvasInitialized] = useState(false);
+  const [showEditorModal, setShowEditorModal] = useState(false);
 
   // keep preview URL in sync with selected file and revoke when changed
   useEffect(() => {
@@ -139,6 +147,323 @@ const AdminCertificates: React.FC = () => {
     }
     setSelectedLivePreviewPlaceholder(null);
   }, [newCertificate.templateId, templates, newTemplate.placeholders, newTemplate.templateCode]);
+
+  // Initialize Fabric.js canvas when modal opens and template is available
+  useEffect(() => {
+    if (templatePreviewUrl && canvasRef.current && showEditorModal && !isCanvasInitialized) {
+      console.log('Initializing Fabric.js canvas in modal with template image:', templatePreviewUrl);
+      
+      // Create canvas first with reasonable default size
+      const canvas = new fabric.Canvas(canvasRef.current!, {
+        width: 800,
+        height: 500,
+        backgroundColor: '#ffffff'
+      });
+
+      fabricCanvasRef.current = canvas;
+      setIsCanvasInitialized(true);
+
+      // Handle object selection
+      canvas.on('selection:created', (e: any) => {
+        setSelectedFabricObject(e.selected?.[0] || null);
+      });
+
+      canvas.on('selection:updated', (e: any) => {
+        setSelectedFabricObject(e.selected?.[0] || null);
+      });
+
+      canvas.on('selection:cleared', () => {
+        setSelectedFabricObject(null);
+      });
+
+      // Now load the background image using Promise approach
+      // First test if the image URL works by creating a regular Image element
+      const testImg = new Image();
+      testImg.onload = () => {
+        console.log('Test image loaded successfully, proceeding with Fabric.js');
+        
+        fabric.Image.fromURL(templatePreviewUrl)
+          .then((img: fabric.Image) => {
+            console.log('Fabric Image loaded successfully');
+            if (!img || !img.getElement()) {
+              console.error('Failed to create Fabric image object');
+              return;
+            }
+            
+            const imgWidth = img.width || 800;
+            const imgHeight = img.height || 500;
+            console.log('Image dimensions:', imgWidth, 'x', imgHeight);
+            
+            // Calculate optimal canvas size that fits in the visible area
+            const maxWidth = 800;   // Smaller max width to fit in modal
+            const maxHeight = 500;  // Smaller max height to fit without scrolling
+            
+            let canvasWidth = imgWidth;
+            let canvasHeight = imgHeight;
+            
+            // Always scale to fit within the visible area
+            if (imgWidth > maxWidth || imgHeight > maxHeight) {
+              const scaleX = maxWidth / imgWidth;
+              const scaleY = maxHeight / imgHeight;
+              const scale = Math.min(scaleX, scaleY);
+              
+              canvasWidth = imgWidth * scale;
+              canvasHeight = imgHeight * scale;
+            }
+            
+            console.log('Canvas dimensions:', canvasWidth, 'x', canvasHeight);
+            
+            // Don't resize canvas if it might cause issues
+            // Instead, scale the image to fit the existing canvas
+            const scaleToFit = Math.min(canvas.width! / imgWidth, canvas.height! / imgHeight);
+            
+            img.set({
+              scaleX: scaleToFit,
+              scaleY: scaleToFit,
+              left: (canvas.width! - (imgWidth * scaleToFit)) / 2,
+              top: (canvas.height! - (imgHeight * scaleToFit)) / 2,
+              selectable: false,
+              evented: false,
+              name: 'background'
+            });
+
+            console.log('Adding image to canvas');
+            canvas.add(img);
+            canvas.sendObjectToBack(img);
+            canvas.renderAll();
+            
+            console.log('Image successfully added to canvas');
+          })
+          .catch((error) => {
+            console.error('Error loading image with Fabric.js:', error);
+          });
+      };
+      
+      testImg.onerror = () => {
+        console.error('Test image failed to load, URL might be invalid:', templatePreviewUrl);
+      };
+      
+      testImg.crossOrigin = 'anonymous'; // Add CORS support
+      testImg.src = templatePreviewUrl;
+    }
+
+    // Remove the cleanup function from here to prevent infinite loop
+  }, [templatePreviewUrl, showEditorModal, isCanvasInitialized]);
+
+  // Separate useEffect for cleanup when modal closes
+  useEffect(() => {
+    if (!showEditorModal && isCanvasInitialized) {
+      console.log('Modal closed, cleaning up canvas');
+      if (fabricCanvasRef.current) {
+        fabricCanvasRef.current.dispose();
+        fabricCanvasRef.current = null;
+      }
+      setIsCanvasInitialized(false);
+      setSelectedFabricObject(null);
+    }
+  }, [showEditorModal, isCanvasInitialized]);
+
+  // Fabric.js helper functions
+  const addFabricText = (placeholder: string) => {
+    if (!fabricCanvasRef.current) return;
+
+    const canvas = fabricCanvasRef.current;
+    
+    // Position text at center of canvas
+    const centerX = canvas.width! / 2;
+    const centerY = canvas.height! / 2;
+
+    const text = new fabric.Text(`{{${placeholder}}}`, {
+      left: centerX,
+      top: centerY,
+      fontSize: 24,
+      fontFamily: 'Arial',
+      fill: '#000000',
+      textAlign: 'left',
+      selectable: true,
+      editable: true,
+      originX: 'center',
+      originY: 'center'
+    });
+
+    canvas.add(text);
+    canvas.setActiveObject(text);
+    canvas.renderAll();
+
+    // Add to placeholders state for compatibility
+    const newPlaceholder: PlaceholderConfig = {
+      id: generatePlaceholderId(),
+      type: placeholder as PlaceholderConfig['type'],
+      x: 50, // Center as percentage
+      y: 50, // Center as percentage
+      fontSize: 24,
+      fontColor: '#000000',
+      fontFamily: 'Arial',
+      fontWeight: 'normal',
+      textAlign: 'left'
+    };
+    
+    setNewTemplate(prev => ({
+      ...prev,
+      placeholders: [...prev.placeholders, newPlaceholder]
+    }));
+  };
+
+  const addFabricQRPlaceholder = () => {
+    if (!fabricCanvasRef.current) return;
+
+    const canvas = fabricCanvasRef.current;
+    
+    // Position QR at center of canvas
+    const centerX = canvas.width! / 2;
+    const centerY = canvas.height! / 2;
+
+    const qrRect = new fabric.Rect({
+      width: 100,
+      height: 100,
+      fill: '#f0f0f0',
+      stroke: '#888888',
+      strokeWidth: 2,
+      strokeDashArray: [5, 5],
+      selectable: true,
+      hasControls: true
+    });
+
+    const qrText = new fabric.Text('{{qrcode}}', {
+      fontSize: 14,
+      fontFamily: 'Arial',
+      fill: '#666666',
+      textAlign: 'center',
+      originX: 'center',
+      originY: 'center',
+      selectable: false
+    });
+
+    const group = new fabric.Group([qrRect, qrText], {
+      left: centerX,
+      top: centerY,
+      originX: 'center',
+      originY: 'center',
+      selectable: true,
+      hasControls: true
+    });
+
+    canvas.add(group);
+    canvas.setActiveObject(group);
+    canvas.renderAll();
+
+    // Add to placeholders state
+    const newPlaceholder: PlaceholderConfig = {
+      id: generatePlaceholderId(),
+      type: 'qr',
+      x: 50, // Center as percentage
+      y: 50, // Center as percentage
+      fontSize: 16,
+      fontColor: '#000000',
+      fontFamily: 'Arial',
+      fontWeight: 'normal',
+      textAlign: 'center',
+      width: 100,
+      height: 100
+    };
+    
+    setNewTemplate(prev => ({
+      ...prev,
+      placeholders: [...prev.placeholders, newPlaceholder]
+    }));
+  };
+
+  const exportFabricTemplate = () => {
+    if (!fabricCanvasRef.current) return;
+
+    const json = fabricCanvasRef.current.toJSON();
+    const dataStr = JSON.stringify(json, null, 2);
+    const dataBlob = new Blob([dataStr], { type: 'application/json' });
+    
+    const url = URL.createObjectURL(dataBlob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'certificate-template.json';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const exportFabricAsPNG = () => {
+    if (!fabricCanvasRef.current) return;
+
+    const dataURL = fabricCanvasRef.current.toDataURL({
+      format: 'png',
+      quality: 1,
+      multiplier: 2
+    });
+
+    const link = document.createElement('a');
+    link.href = dataURL;
+    link.download = 'certificate-template.png';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  const deleteFabricSelected = () => {
+    if (!fabricCanvasRef.current || !selectedFabricObject) return;
+    
+    fabricCanvasRef.current.remove(selectedFabricObject);
+    fabricCanvasRef.current.renderAll();
+    setSelectedFabricObject(null);
+  };
+
+  // Generate certificate with placeholders replaced
+  const generateCertificateFromFabric = (placeholderData: { [key: string]: string }) => {
+    if (!fabricCanvasRef.current) return;
+
+    const canvas = fabricCanvasRef.current;
+    
+    // Clone the canvas to avoid modifying the original
+    const json = canvas.toJSON();
+    
+    // Replace placeholders in the JSON
+    const jsonStr = JSON.stringify(json);
+    let updatedJsonStr = jsonStr;
+    
+    // Replace placeholders with real data
+    Object.entries(placeholderData).forEach(([key, value]) => {
+      const regex = new RegExp(`\\{\\{${key}\\}\\}`, 'g');
+      updatedJsonStr = updatedJsonStr.replace(regex, value || '');
+    });
+    
+    const updatedJson = JSON.parse(updatedJsonStr);
+    
+    // Create temporary canvas for generation
+    const tempCanvas = new fabric.Canvas(document.createElement('canvas'), {
+      width: canvas.width,
+      height: canvas.height
+    });
+    
+    tempCanvas.loadFromJSON(updatedJson, () => {
+      tempCanvas.renderAll();
+      
+      // Export as PNG
+      const dataURL = tempCanvas.toDataURL({
+        format: 'png',
+        quality: 1,
+        multiplier: 2 // Higher resolution
+      });
+      
+      // Download the generated certificate
+      const link = document.createElement('a');
+      link.href = dataURL;
+      link.download = 'certificate.png';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      // Cleanup
+      tempCanvas.dispose();
+    });
+  };
 
   // Live preview placeholder management functions
   const updateLivePreviewPlaceholder = (id: string, updates: Partial<PlaceholderConfig>) => {
@@ -606,6 +931,20 @@ const AdminCertificates: React.FC = () => {
     }
     setTemplatePreviewUrl(null);
     setSelectedPlaceholder(null);
+    
+    // Reset Fabric.js canvas
+    if (fabricCanvasRef.current) {
+      fabricCanvasRef.current.dispose();
+      fabricCanvasRef.current = null;
+    }
+    setSelectedFabricObject(null);
+    setIsCanvasInitialized(false);
+    setShowEditorModal(false); // Close the modal
+  };
+
+  // Close editor modal - cleanup handled by separate useEffect
+  const closeEditorModal = () => {
+    setShowEditorModal(false);
   };
 
   const handleGenerateCertificate = async (e: React.FormEvent) => {
@@ -999,11 +1338,11 @@ const AdminCertificates: React.FC = () => {
                                   </div>
                                 </div>
                               ) : (
-                                /* Template Editor - replaces upload area once template is uploaded */
+                                /* Template Editor Button - Opens Full Screen Modal */
                                 <div className="space-y-4">
                                   <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-3">
-                                      <h4 className="text-sm font-medium text-gray-700">Template Editor</h4>
+                                      <h4 className="text-sm font-medium text-gray-700">Certificate Designer</h4>
                                       <span className="text-xs text-green-600 bg-green-50 px-2 py-1 rounded-full">Template uploaded</span>
                                     </div>
                                     <button
@@ -1015,494 +1354,31 @@ const AdminCertificates: React.FC = () => {
                                     </button>
                                   </div>
 
-                                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 p-4 bg-gray-50 rounded-xl">
-                                    {/* Template Canvas */}
-                                    <div className="lg:col-span-2">
-                                      <div className="relative bg-white rounded-lg shadow-sm border-2 border-gray-200 overflow-hidden">
-                                        <div
-                                          className="relative w-full aspect-[4/3]"
-                                          onClick={(e) => {
-                                            const rect = e.currentTarget.getBoundingClientRect();
-                                            const x = ((e.clientX - rect.left) / rect.width) * 100;
-                                            const y = ((e.clientY - rect.top) / rect.height) * 100;
-                                            if (selectedPlaceholder) {
-                                              updatePlaceholder(selectedPlaceholder.id, { x, y });
-                                            }
-                                          }}
-                                        >
-                                          {/* Template Image Background */}
-                                          <img
-                                            src={templatePreviewUrl}
-                                            alt="template"
-                                            className="absolute inset-0 w-full h-full object-contain"
-                                            draggable={false}
-                                          />
-                                          
-                                          {/* Rendered Placeholders */}
-                                          {newTemplate.placeholders.map((placeholder) => (
-                                            <div
-                                              key={placeholder.id}
-                                              className={`absolute cursor-move transition-all duration-150 ${
-                                                selectedPlaceholder?.id === placeholder.id
-                                                  ? 'ring-2 ring-purple-500 ring-opacity-75'
-                                                  : 'hover:ring-2 hover:ring-purple-400 hover:ring-opacity-50'
-                                              }`}
-                                              style={{
-                                                left: `${placeholder.x}%`,
-                                                top: `${placeholder.y}%`,
-                                                transform: 'translate(-50%, -50%)',
-                                                fontSize: `${placeholder.fontSize * 0.8}px`,
-                                                color: placeholder.fontColor,
-                                                fontFamily: placeholder.fontFamily,
-                                                fontWeight: placeholder.fontWeight,
-                                                textAlign: placeholder.textAlign,
-                                                width: placeholder.type === 'qr' ? `${placeholder.width || 100}px` : 
-                                                       placeholder.type === 'description' ? `${placeholder.width || 250}px` : 'auto',
-                                                height: placeholder.type === 'qr' ? `${placeholder.height || 100}px` : 
-                                                        placeholder.type === 'description' ? `${placeholder.height || 40}px` : 'auto',
-                                                minWidth: placeholder.type === 'description' ? '100px' : 'auto',
-                                                minHeight: placeholder.type === 'description' ? '20px' : 'auto',
-                                                wordBreak: placeholder.type === 'description' ? 'break-word' : 'normal',
-                                                whiteSpace: placeholder.type === 'description' ? 'normal' : 'nowrap',
-                                                overflow: placeholder.type === 'description' ? 'hidden' : 'visible',
-                                                resize: 'none',
-                                                userSelect: 'none',
-                                              }}
-                                              onClick={(e) => {
-                                                e.stopPropagation();
-                                                setSelectedPlaceholder(placeholder);
-                                              }}
-                                              onMouseDown={(e) => {
-                                                e.preventDefault();
-                                                e.stopPropagation();
-                                                setSelectedPlaceholder(placeholder);
-                                                
-                                                const canvas = e.currentTarget.parentElement;
-                                                const rect = canvas?.getBoundingClientRect();
-                                                if (!rect) return;
-                                                
-                                                const startX = e.clientX;
-                                                const startY = e.clientY;
-                                                const startPlaceholderX = placeholder.x;
-                                                const startPlaceholderY = placeholder.y;
-                                                
-                                                const handleMouseMove = (moveEvent: MouseEvent) => {
-                                                  const deltaX = moveEvent.clientX - startX;
-                                                  const deltaY = moveEvent.clientY - startY;
-                                                  
-                                                  const deltaXPercent = (deltaX / rect.width) * 100;
-                                                  const deltaYPercent = (deltaY / rect.height) * 100;
-                                                  
-                                                  const newX = Math.max(0, Math.min(100, startPlaceholderX + deltaXPercent));
-                                                  const newY = Math.max(0, Math.min(100, startPlaceholderY + deltaYPercent));
-                                                  
-                                                  updatePlaceholder(placeholder.id, { x: newX, y: newY });
-                                                };
-                                                
-                                                const handleMouseUp = () => {
-                                                  document.removeEventListener('mousemove', handleMouseMove);
-                                                  document.removeEventListener('mouseup', handleMouseUp);
-                                                };
-                                                
-                                                document.addEventListener('mousemove', handleMouseMove);
-                                                document.addEventListener('mouseup', handleMouseUp);
-                                              }}
-                                            >
-                                              {placeholder.type === 'qr' ? (
-                                                <div className="w-full h-full flex items-center justify-center border-2 border-dashed border-gray-400 text-gray-600 bg-transparent">
-                                                  <span className="text-xs font-medium">QR</span>
-                                                </div>
-                                              ) : (
-                                                <div 
-                                                  className="w-full h-full flex items-center text-transparent bg-transparent"
-                                                  style={{
-                                                    color: placeholder.fontColor,
-                                                    justifyContent: placeholder.textAlign === 'center' ? 'center' : 
-                                                                   placeholder.textAlign === 'right' ? 'flex-end' : 'flex-start',
-                                                    alignItems: placeholder.type === 'description' ? 'flex-start' : 'center',
-                                                    paddingTop: placeholder.type === 'description' ? '4px' : '0',
-                                                  }}
-                                                >
-                                                  <span className="leading-tight">
-                                                    {getPlaceholderContent(placeholder)}
-                                                  </span>
-                                                </div>
-                                              )}
-                                              
-                                              {/* Resize handles for selected placeholder */}
-                                              {selectedPlaceholder?.id === placeholder.id && (placeholder.type === 'description' || placeholder.type === 'qr') && (
-                                                <>
-                                                  {/* Bottom-right resize handle */}
-                                                  <div
-                                                    className="absolute -bottom-1 -right-1 w-3 h-3 bg-purple-500 rounded-full cursor-se-resize shadow-sm"
-                                                    onMouseDown={(e) => {
-                                                      e.preventDefault();
-                                                      e.stopPropagation();
-                                                      
-                                                      const startX = e.clientX;
-                                                      const startY = e.clientY;
-                                                      const startWidth = placeholder.width || (placeholder.type === 'description' ? 250 : 100);
-                                                      const startHeight = placeholder.height || (placeholder.type === 'description' ? 40 : 100);
-                                                      
-                                                      const handleMouseMove = (moveEvent: MouseEvent) => {
-                                                        const deltaX = moveEvent.clientX - startX;
-                                                        const deltaY = moveEvent.clientY - startY;
-                                                        
-                                                        const newWidth = Math.max(50, startWidth + deltaX);
-                                                        const newHeight = Math.max(20, startHeight + deltaY);
-                                                        
-                                                        updatePlaceholder(placeholder.id, { 
-                                                          width: newWidth, 
-                                                          height: newHeight 
-                                                        });
-                                                      };
-                                                      
-                                                      const handleMouseUp = () => {
-                                                        document.removeEventListener('mousemove', handleMouseMove);
-                                                        document.removeEventListener('mouseup', handleMouseUp);
-                                                      };
-                                                      
-                                                      document.addEventListener('mousemove', handleMouseMove);
-                                                      document.addEventListener('mouseup', handleMouseUp);
-                                                    }}
-                                                  />
-                                                  
-                                                  {/* Bottom-left resize handle */}
-                                                  <div
-                                                    className="absolute -bottom-1 -left-1 w-3 h-3 bg-purple-500 rounded-full cursor-sw-resize shadow-sm"
-                                                    onMouseDown={(e) => {
-                                                      e.preventDefault();
-                                                      e.stopPropagation();
-                                                      
-                                                      const canvas = e.currentTarget.parentElement?.parentElement;
-                                                      const rect = canvas?.getBoundingClientRect();
-                                                      if (!rect) return;
-                                                      
-                                                      const startX = e.clientX;
-                                                      const startY = e.clientY;
-                                                      const startWidth = placeholder.width || (placeholder.type === 'description' ? 250 : 100);
-                                                      const startHeight = placeholder.height || (placeholder.type === 'description' ? 40 : 100);
-                                                      const startPlaceholderX = placeholder.x;
-                                                      
-                                                      const handleMouseMove = (moveEvent: MouseEvent) => {
-                                                        const deltaX = moveEvent.clientX - startX;
-                                                        const deltaY = moveEvent.clientY - startY;
-                                                        
-                                                        const newWidth = Math.max(50, startWidth - deltaX);
-                                                        const newHeight = Math.max(20, startHeight + deltaY);
-                                                        
-                                                        // Adjust x position to keep right edge in same place
-                                                        const deltaXPercent = (deltaX / rect.width) * 100;
-                                                        const newX = Math.max(0, Math.min(100, startPlaceholderX + deltaXPercent));
-                                                        
-                                                        updatePlaceholder(placeholder.id, { 
-                                                          width: newWidth, 
-                                                          height: newHeight,
-                                                          x: newX
-                                                        });
-                                                      };
-                                                      
-                                                      const handleMouseUp = () => {
-                                                        document.removeEventListener('mousemove', handleMouseMove);
-                                                        document.removeEventListener('mouseup', handleMouseUp);
-                                                      };
-                                                      
-                                                      document.addEventListener('mousemove', handleMouseMove);
-                                                      document.addEventListener('mouseup', handleMouseUp);
-                                                    }}
-                                                  />
-                                                  
-                                                  {/* Top-right resize handle */}
-                                                  <div
-                                                    className="absolute -top-1 -right-1 w-3 h-3 bg-purple-500 rounded-full cursor-ne-resize shadow-sm"
-                                                    onMouseDown={(e) => {
-                                                      e.preventDefault();
-                                                      e.stopPropagation();
-                                                      
-                                                      const canvas = e.currentTarget.parentElement?.parentElement;
-                                                      const rect = canvas?.getBoundingClientRect();
-                                                      if (!rect) return;
-                                                      
-                                                      const startX = e.clientX;
-                                                      const startY = e.clientY;
-                                                      const startWidth = placeholder.width || (placeholder.type === 'description' ? 250 : 100);
-                                                      const startHeight = placeholder.height || (placeholder.type === 'description' ? 40 : 100);
-                                                      const startPlaceholderY = placeholder.y;
-                                                      
-                                                      const handleMouseMove = (moveEvent: MouseEvent) => {
-                                                        const deltaX = moveEvent.clientX - startX;
-                                                        const deltaY = moveEvent.clientY - startY;
-                                                        
-                                                        const newWidth = Math.max(50, startWidth + deltaX);
-                                                        const newHeight = Math.max(20, startHeight - deltaY);
-                                                        
-                                                        // Adjust y position to keep bottom edge in same place
-                                                        const deltaYPercent = (deltaY / rect.height) * 100;
-                                                        const newY = Math.max(0, Math.min(100, startPlaceholderY + deltaYPercent));
-                                                        
-                                                        updatePlaceholder(placeholder.id, { 
-                                                          width: newWidth, 
-                                                          height: newHeight,
-                                                          y: newY
-                                                        });
-                                                      };
-                                                      
-                                                      const handleMouseUp = () => {
-                                                        document.removeEventListener('mousemove', handleMouseMove);
-                                                        document.removeEventListener('mouseup', handleMouseUp);
-                                                      };
-                                                      
-                                                      document.addEventListener('mousemove', handleMouseMove);
-                                                      document.addEventListener('mouseup', handleMouseUp);
-                                                    }}
-                                                  />
-                                                  
-                                                  {/* Top-left resize handle */}
-                                                  <div
-                                                    className="absolute -top-1 -left-1 w-3 h-3 bg-purple-500 rounded-full cursor-nw-resize shadow-sm"
-                                                    onMouseDown={(e) => {
-                                                      e.preventDefault();
-                                                      e.stopPropagation();
-                                                      
-                                                      const canvas = e.currentTarget.parentElement?.parentElement;
-                                                      const rect = canvas?.getBoundingClientRect();
-                                                      if (!rect) return;
-                                                      
-                                                      const startX = e.clientX;
-                                                      const startY = e.clientY;
-                                                      const startWidth = placeholder.width || (placeholder.type === 'description' ? 250 : 100);
-                                                      const startHeight = placeholder.height || (placeholder.type === 'description' ? 40 : 100);
-                                                      const startPlaceholderX = placeholder.x;
-                                                      const startPlaceholderY = placeholder.y;
-                                                      
-                                                      const handleMouseMove = (moveEvent: MouseEvent) => {
-                                                        const deltaX = moveEvent.clientX - startX;
-                                                        const deltaY = moveEvent.clientY - startY;
-                                                        
-                                                        const newWidth = Math.max(50, startWidth - deltaX);
-                                                        const newHeight = Math.max(20, startHeight - deltaY);
-                                                        
-                                                        // Adjust position to keep bottom-right corner in same place
-                                                        const deltaXPercent = (deltaX / rect.width) * 100;
-                                                        const deltaYPercent = (deltaY / rect.height) * 100;
-                                                        const newX = Math.max(0, Math.min(100, startPlaceholderX + deltaXPercent));
-                                                        const newY = Math.max(0, Math.min(100, startPlaceholderY + deltaYPercent));
-                                                        
-                                                        updatePlaceholder(placeholder.id, { 
-                                                          width: newWidth, 
-                                                          height: newHeight,
-                                                          x: newX,
-                                                          y: newY
-                                                        });
-                                                      };
-                                                      
-                                                      const handleMouseUp = () => {
-                                                        document.removeEventListener('mousemove', handleMouseMove);
-                                                        document.removeEventListener('mouseup', handleMouseUp);
-                                                      };
-                                                      
-                                                      document.addEventListener('mousemove', handleMouseMove);
-                                                      document.addEventListener('mouseup', handleMouseUp);
-                                                    }}
-                                                  />
-                                                </>
-                                              )}
-                                            </div>
-                                          ))}
-                                        </div>
-                                      </div>
+                                  <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-8 border border-blue-200 text-center">
+                                    <div className="mb-4">
+                                      <svg className="w-16 h-16 mx-auto text-blue-500 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                                        <polyline points="21,15 16,10 5,21"/>
+                                      </svg>
+                                      <h4 className="text-lg font-semibold text-gray-900 mb-2">Template Uploaded Successfully</h4>
+                                      <p className="text-sm text-gray-600 mb-6">Click the button below to open the full-screen certificate designer</p>
                                     </div>
-
-                                    {/* Controls Panel */}
-                                    <div className="space-y-4">
-                                      {/* Add Placeholders */}
-                                      <div className="bg-white rounded-lg p-4 shadow-sm border">
-                                        <h5 className="text-sm font-semibold text-gray-900 mb-3">Add Elements</h5>
-                                        <div className="grid grid-cols-2 gap-2">
-                                          {(['name', 'description', 'position', 'tenure', 'certificateId', 'qr'] as const).map((type) => (
-                                            <button
-                                              key={type}
-                                              type="button"
-                                              onClick={() => addPlaceholder(type)}
-                                              className="text-xs px-3 py-2 bg-purple-50 text-purple-700 rounded-lg hover:bg-purple-100 transition-colors"
-                                            >
-                                              {type === 'certificateId' ? 'Cert ID' : type.toUpperCase()}
-                                            </button>
-                                          ))}
-                                        </div>
-                                      </div>
-
-                                      {/* Selected Placeholder Settings */}
-                                      {selectedPlaceholder && (
-                                        <div className="bg-white rounded-lg p-4 shadow-sm border">
-                                          <div className="flex items-center justify-between mb-3">
-                                            <h5 className="text-sm font-semibold text-gray-900">
-                                              Edit {selectedPlaceholder.type.toUpperCase()}
-                                            </h5>
-                                            <button
-                                              type="button"
-                                              onClick={() => deletePlaceholder(selectedPlaceholder.id)}
-                                              className="text-red-600 hover:text-red-800 text-xs"
-                                            >
-                                              Delete
-                                            </button>
-                                          </div>
-
-                                          <div className="space-y-3">
-                                            {selectedPlaceholder.type !== 'qr' && (
-                                              <>
-                                                <div>
-                                                  <label className="block text-xs font-medium text-gray-700 mb-1">Font Size</label>
-                                                  <input
-                                                    type="range"
-                                                    min="8"
-                                                    max="48"
-                                                    value={selectedPlaceholder.fontSize}
-                                                    onChange={(e) => updatePlaceholder(selectedPlaceholder.id, { fontSize: parseInt(e.target.value) })}
-                                                    className="w-full"
-                                                  />
-                                                  <span className="text-xs text-gray-500">{selectedPlaceholder.fontSize}px</span>
-                                                </div>
-
-                                                <div>
-                                                  <label className="block text-xs font-medium text-gray-700 mb-1">Font Color</label>
-                                                  <input
-                                                    type="color"
-                                                    value={selectedPlaceholder.fontColor}
-                                                    onChange={(e) => updatePlaceholder(selectedPlaceholder.id, { fontColor: e.target.value })}
-                                                    className="w-full h-8 rounded border"
-                                                  />
-                                                </div>
-
-                                                <div>
-                                                  <label className="block text-xs font-medium text-gray-700 mb-1">Font Family</label>
-                                                  <select
-                                                    value={selectedPlaceholder.fontFamily}
-                                                    onChange={(e) => updatePlaceholder(selectedPlaceholder.id, { fontFamily: e.target.value })}
-                                                    className="w-full px-2 py-1 text-xs border border-gray-300 rounded"
-                                                  >
-                                                    {fontFamilies.map(font => (
-                                                      <option key={font} value={font} style={{fontFamily: font}}>
-                                                        {font}
-                                                      </option>
-                                                    ))}
-                                                  </select>
-                                                </div>
-
-                                                <div>
-                                                  <label className="block text-xs font-medium text-gray-700 mb-1">Font Weight</label>
-                                                  <select
-                                                    value={selectedPlaceholder.fontWeight}
-                                                    onChange={(e) => updatePlaceholder(selectedPlaceholder.id, { fontWeight: e.target.value as 'normal' | 'bold' })}
-                                                    className="w-full px-2 py-1 text-xs border border-gray-300 rounded"
-                                                  >
-                                                    <option value="normal">Normal</option>
-                                                    <option value="bold">Bold</option>
-                                                  </select>
-                                                </div>
-
-                                                <div>
-                                                  <label className="block text-xs font-medium text-gray-700 mb-1">Text Align</label>
-                                                  <select
-                                                    value={selectedPlaceholder.textAlign}
-                                                    onChange={(e) => updatePlaceholder(selectedPlaceholder.id, { textAlign: e.target.value as 'left' | 'center' | 'right' })}
-                                                    className="w-full px-2 py-1 text-xs border border-gray-300 rounded"
-                                                  >
-                                                    <option value="left">Left</option>
-                                                    <option value="center">Center</option>
-                                                    <option value="right">Right</option>
-                                                  </select>
-                                                </div>
-                                                
-                                                {/* Width and Height controls for text elements */}
-                                                {selectedPlaceholder.type === 'description' && (
-                                                  <div className="grid grid-cols-2 gap-2">
-                                                    <div>
-                                                      <label className="block text-xs font-medium text-gray-700 mb-1">Width (px)</label>
-                                                      <input
-                                                        type="number"
-                                                        min="50"
-                                                        max="500"
-                                                        value={selectedPlaceholder.width || 250}
-                                                        onChange={(e) => updatePlaceholder(selectedPlaceholder.id, { width: parseInt(e.target.value) })}
-                                                        className="w-full px-2 py-1 text-xs border border-gray-300 rounded"
-                                                      />
-                                                    </div>
-                                                    <div>
-                                                      <label className="block text-xs font-medium text-gray-700 mb-1">Height (px)</label>
-                                                      <input
-                                                        type="number"
-                                                        min="20"
-                                                        max="200"
-                                                        value={selectedPlaceholder.height || 40}
-                                                        onChange={(e) => updatePlaceholder(selectedPlaceholder.id, { height: parseInt(e.target.value) })}
-                                                        className="w-full px-2 py-1 text-xs border border-gray-300 rounded"
-                                                      />
-                                                    </div>
-                                                  </div>
-                                                )}
-                                              </>
-                                            )}
-
-                                            {selectedPlaceholder.type === 'qr' && (
-                                              <>
-                                                <div>
-                                                  <label className="block text-xs font-medium text-gray-700 mb-1">QR Code Size</label>
-                                                  <input
-                                                    type="range"
-                                                    min="50"
-                                                    max="200"
-                                                    value={selectedPlaceholder.width || 100}
-                                                    onChange={(e) => {
-                                                      const size = parseInt(e.target.value);
-                                                      updatePlaceholder(selectedPlaceholder.id, { width: size, height: size });
-                                                    }}
-                                                    className="w-full"
-                                                  />
-                                                  <span className="text-xs text-gray-500">{selectedPlaceholder.width || 100}px</span>
-                                                </div>
-                                              </>
-                                            )}
-
-                                            <div className="grid grid-cols-2 gap-2">
-                                              <div>
-                                                <label className="block text-xs font-medium text-gray-700 mb-1">X Position</label>
-                                                <input
-                                                  type="number"
-                                                  min="0"
-                                                  max="100"
-                                                  value={Math.round(selectedPlaceholder.x)}
-                                                  onChange={(e) => updatePlaceholder(selectedPlaceholder.id, { x: parseInt(e.target.value) })}
-                                                  className="w-full px-2 py-1 text-xs border border-gray-300 rounded"
-                                                />
-                                              </div>
-                                              <div>
-                                                <label className="block text-xs font-medium text-gray-700 mb-1">Y Position</label>
-                                                <input
-                                                  type="number"
-                                                  min="0"
-                                                  max="100"
-                                                  value={Math.round(selectedPlaceholder.y)}
-                                                  onChange={(e) => updatePlaceholder(selectedPlaceholder.id, { y: parseInt(e.target.value) })}
-                                                  className="w-full px-2 py-1 text-xs border border-gray-300 rounded"
-                                                />
-                                              </div>
-                                            </div>
-                                          </div>
-                                        </div>
-                                      )}
-
-                                      {/* Tips */}
-                                      <div className="bg-blue-50 rounded-lg p-3 border border-blue-200">
-                                        <h5 className="text-xs font-semibold text-blue-900 mb-2">Editor Controls</h5>
-                                        <ul className="text-xs text-blue-700 space-y-1">
-                                          <li>• <strong>Click</strong> elements to select</li>
-                                          <li>• <strong>Drag</strong> to move smoothly</li>
-                                          <li>• <strong>Drag corners</strong> to resize</li>
-                                          <li>• Elements have no background</li>
-                                          <li>• QR code shows certificate ID</li>
-                                        </ul>
-                                      </div>
+                                    
+                                    <button
+                                      type="button"
+                                      onClick={() => setShowEditorModal(true)}
+                                      className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg transition-all"
+                                    >
+                                      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                      </svg>
+                                      Open Full-Screen Editor
+                                    </button>
+                                    
+                                    <div className="mt-4 text-xs text-gray-500">
+                                      Full-screen editor with all tools and controls
                                     </div>
                                   </div>
                                 </div>
@@ -2192,7 +2068,7 @@ const AdminCertificates: React.FC = () => {
                                   </td>
                                   <td className="px-4 py-3 align-top text-sm text-gray-900">{certificate.issueDate ? new Date(certificate.issueDate).toLocaleDateString() : 'N/A'}</td>
                                   <td className="px-4 py-3 align-top">
-                                    <div className="flex items-center gap-3">
+                                    <div className="flex items-center gap-2">
                                       <button 
                                         onClick={() => {
                                           // Create a preview template with the final placeholder configuration
@@ -2215,26 +2091,18 @@ const AdminCertificates: React.FC = () => {
                                             setPreviewTemplate(previewTemplate);
                                           }
                                         }}
-                                        className="text-purple-600 hover:text-purple-800 p-1 rounded hover:bg-purple-50 transition-colors"
-                                        title="Preview certificate"
+                                        className="inline-flex items-center justify-center w-8 h-8 rounded-md bg-purple-50 text-purple-600 hover:bg-purple-100 hover:text-purple-700 transition-colors"
+                                        title="View certificate"
                                       >
-                                        <Eye size={16} />
+                                        <Eye size={14} />
                                       </button>
                                       <button 
                                         onClick={() => downloadCertificatePdf(certificate)}
                                         disabled={isGeneratingPdf === certificate.id}
-                                        className="text-blue-600 hover:text-blue-800 p-1 rounded hover:bg-blue-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                                        title={isGeneratingPdf === certificate.id ? 'Generating PDF...' : 'Download PDF'}
+                                        className="inline-flex items-center justify-center w-8 h-8 rounded-md bg-blue-50 text-blue-600 hover:bg-blue-100 hover:text-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                        title={isGeneratingPdf === certificate.id ? 'Generating PDF...' : 'Download certificate'}
                                       >
-                                        <Download size={16} />
-                                      </button>
-                                      <button
-                                        onClick={() => deleteCertificate(certificate.id)}
-                                        disabled={isLoading}
-                                        className="text-red-600 hover:text-red-800 p-1 rounded hover:bg-red-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                                        title="Delete certificate"
-                                      >
-                                        <Trash2 size={16} />
+                                        <Download size={14} />
                                       </button>
                                     </div>
                                   </td>
@@ -2557,6 +2425,297 @@ const AdminCertificates: React.FC = () => {
               ) : (
                 <div className="p-8 text-center text-gray-500">No template image available</div>
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Full-Screen Certificate Editor Modal */}
+      {showEditorModal && (
+        <div className="fixed inset-0 z-50 overflow-hidden">
+          {/* Backdrop */}
+          <div className="absolute inset-0 bg-black bg-opacity-50" onClick={closeEditorModal} />
+          
+          {/* Modal Content */}
+          <div className="relative w-full h-full flex flex-col bg-white">
+            {/* Header */}
+            <div className="flex items-center justify-between p-6 border-b border-gray-200 bg-gradient-to-r from-blue-50 to-purple-50">
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900">Certificate Template Editor</h2>
+                <p className="text-sm text-gray-600 mt-1">Full-screen design environment with all tools and controls</p>
+              </div>
+              <button
+                onClick={closeEditorModal}
+                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              >
+                <svg className="w-6 h-6 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+
+            {/* Debug Info */}
+            <div className="px-6 py-2 bg-yellow-50 border-b text-sm text-gray-700">
+              <div className="flex gap-6">
+                <span>Template URL: {templatePreviewUrl ? 'Available' : 'None'}</span>
+                <span>Canvas Initialized: {canvasRef.current ? 'Yes' : 'No'}</span>
+                <span>Canvas Objects: {canvasRef.current ? (canvasRef.current as any)._objects?.length || 0 : 0}</span>
+              </div>
+            </div>
+
+            {/* Editor Content */}
+            <div className="flex-1 flex overflow-hidden">
+              {/* Main Canvas Area */}
+              <div className="flex-1 p-6 bg-gray-50 flex items-center justify-center">
+                <div className="bg-white rounded-lg shadow-lg border border-gray-200 p-4">
+                  <canvas
+                    ref={canvasRef}
+                    className="border border-gray-300 rounded-lg shadow-sm"
+                    style={{ 
+                      display: 'block',
+                      margin: '0 auto'
+                    }}
+                  />
+                  <div className="mt-3 text-center text-xs text-gray-500">
+                    Click and drag to move • Use corners to resize • Double-click text to edit
+                  </div>
+                </div>
+              </div>
+
+              {/* Controls Panel */}
+              <div className="w-80 bg-white border-l border-gray-200 p-6 overflow-y-auto">
+                <div className="space-y-6">
+                  {/* Add Elements */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-900 mb-4">Add Elements</h3>
+                    <div className="grid grid-cols-1 gap-3">
+                      <button
+                        type="button"
+                        onClick={() => addFabricText('name')}
+                        className="flex items-center gap-2 px-4 py-3 bg-green-50 text-green-700 rounded-lg hover:bg-green-100 transition-colors"
+                      >
+                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M12 2L2 7v10c0 5.55 3.84 10 9 9 1.85 0 3.55-.57 5-1.5V7l-10-5z"/>
+                        </svg>
+                        Add Name Field
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => addFabricText('position')}
+                        className="flex items-center gap-2 px-4 py-3 bg-blue-50 text-blue-700 rounded-lg hover:bg-blue-100 transition-colors"
+                      >
+                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                          <circle cx="8.5" cy="8.5" r="1.5"/>
+                          <polyline points="21,15 16,10 5,21"/>
+                        </svg>
+                        Add Position Field
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => addFabricText('tenure')}
+                        className="flex items-center gap-2 px-4 py-3 bg-yellow-50 text-yellow-700 rounded-lg hover:bg-yellow-100 transition-colors"
+                      >
+                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <circle cx="12" cy="12" r="10"/>
+                          <polyline points="12,6 12,12 16,14"/>
+                        </svg>
+                        Add Tenure Field
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => addFabricText('certificateId')}
+                        className="flex items-center gap-2 px-4 py-3 bg-indigo-50 text-indigo-700 rounded-lg hover:bg-indigo-100 transition-colors"
+                      >
+                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                          <polyline points="14,2 14,8 20,8"/>
+                          <line x1="16" y1="13" x2="8" y2="13"/>
+                          <line x1="16" y1="17" x2="8" y2="17"/>
+                          <polyline points="10,9 9,9 8,9"/>
+                        </svg>
+                        Add Certificate ID
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => addFabricText('description')}
+                        className="flex items-center gap-2 px-4 py-3 bg-pink-50 text-pink-700 rounded-lg hover:bg-pink-100 transition-colors"
+                      >
+                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                          <polyline points="14,2 14,8 20,8"/>
+                          <line x1="16" y1="13" x2="8" y2="13"/>
+                          <line x1="16" y1="17" x2="8" y2="17"/>
+                        </svg>
+                        Add Description
+                      </button>
+                      <button
+                        type="button"
+                        onClick={addFabricQRPlaceholder}
+                        className="flex items-center gap-2 px-4 py-3 bg-purple-50 text-purple-700 rounded-lg hover:bg-purple-100 transition-colors"
+                      >
+                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <rect x="3" y="3" width="5" height="5"/>
+                          <rect x="16" y="3" width="5" height="5"/>
+                          <rect x="3" y="16" width="5" height="5"/>
+                          <path d="M21 16h-3a2 2 0 0 0-2 2v3"/>
+                          <path d="M21 21v.01"/>
+                          <path d="M12 7v3a2 2 0 0 1-2 2H7"/>
+                          <path d="M3 12h.01"/>
+                          <path d="M12 3h.01"/>
+                          <path d="M12 16v.01"/>
+                          <path d="M16 12h1"/>
+                          <path d="M21 12v.01"/>
+                          <path d="M12 21v-1"/>
+                        </svg>
+                        Add QR Code
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Text Styling (only show if text is selected) */}
+                  {selectedFabricObject && selectedFabricObject.type === 'text' && (
+                    <div>
+                      <h3 className="text-lg font-semibold text-gray-900 mb-4">Text Styling</h3>
+                      <div className="space-y-4">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-2">Font Size</label>
+                          <input
+                            type="number"
+                            value={(selectedFabricObject as fabric.Text).fontSize || 24}
+                            onChange={(e) => {
+                              const textObj = selectedFabricObject as fabric.Text;
+                              textObj.set('fontSize', parseInt(e.target.value));
+                              fabricCanvasRef.current?.renderAll();
+                            }}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                            min="8"
+                            max="72"
+                          />
+                        </div>
+                        
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-2">Font Family</label>
+                          <select
+                            value={(selectedFabricObject as fabric.Text).fontFamily || 'Arial'}
+                            onChange={(e) => {
+                              const textObj = selectedFabricObject as fabric.Text;
+                              textObj.set('fontFamily', e.target.value);
+                              fabricCanvasRef.current?.renderAll();
+                            }}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                          >
+                            {fontFamilies.map(font => (
+                              <option key={font} value={font}>{font}</option>
+                            ))}
+                          </select>
+                        </div>
+                        
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-2">Text Color</label>
+                          <input
+                            type="color"
+                            value={(selectedFabricObject as fabric.Text).fill as string || '#000000'}
+                            onChange={(e) => {
+                              const textObj = selectedFabricObject as fabric.Text;
+                              textObj.set('fill', e.target.value);
+                              fabricCanvasRef.current?.renderAll();
+                            }}
+                            className="w-full h-10 border border-gray-300 rounded-lg"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Template Actions */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-900 mb-4">Template Actions</h3>
+                    <div className="space-y-3">
+                      <button
+                        type="button"
+                        onClick={exportFabricTemplate}
+                        className="w-full flex items-center gap-2 px-4 py-3 bg-gray-50 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors"
+                      >
+                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                          <polyline points="7,10 12,15 17,10"/>
+                          <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        Export Template JSON
+                      </button>
+                      <button
+                        type="button"
+                        onClick={exportFabricAsPNG}
+                        className="w-full flex items-center gap-2 px-4 py-3 bg-indigo-50 text-indigo-700 rounded-lg hover:bg-indigo-100 transition-colors"
+                      >
+                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                          <circle cx="8.5" cy="8.5" r="1.5"/>
+                          <polyline points="21,15 16,10 5,21"/>
+                        </svg>
+                        Export as PNG
+                      </button>
+                      {selectedFabricObject && (
+                        <button
+                          type="button"
+                          onClick={deleteFabricSelected}
+                          className="w-full flex items-center gap-2 px-4 py-3 bg-red-50 text-red-700 rounded-lg hover:bg-red-100 transition-colors"
+                        >
+                          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <polyline points="3,6 5,6 21,6"/>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            <line x1="10" y1="11" x2="10" y2="17"/>
+                            <line x1="14" y1="11" x2="14" y2="17"/>
+                          </svg>
+                          Delete Selected
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Tips */}
+                  <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
+                    <h4 className="text-sm font-semibold text-blue-900 mb-2">Editor Controls</h4>
+                    <ul className="text-sm text-blue-700 space-y-1">
+                      <li>• <strong>Click</strong> elements to select them</li>
+                      <li>• <strong>Drag</strong> to move objects around</li>
+                      <li>• <strong>Use corners</strong> to resize elements</li>
+                      <li>• <strong>Double-click</strong> text to edit content</li>
+                      <li>• Background image is locked in place</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Footer Actions */}
+            <div className="border-t border-gray-200 bg-gray-50 px-6 py-4">
+              <div className="flex items-center justify-between">
+                <div className="text-sm text-gray-600">
+                  Template: <span className="font-medium">{newTemplate.title || 'Untitled Template'}</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={closeEditorModal}
+                    className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors"
+                  >
+                    Close Editor
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      closeEditorModal();
+                      // Optionally trigger form submission or save
+                    }}
+                    className="px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg hover:shadow-lg transition-all"
+                  >
+                    Save & Continue
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>

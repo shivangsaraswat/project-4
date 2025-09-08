@@ -18,7 +18,8 @@ import AdminEvents from "./adminpages/AdminEvents";
 import AdminSettings from './adminpages/AdminSetting';
 import AdminHouseCouncil from './adminpages/AdminHouseCouncil';
 import AdminTeams from './adminpages/AdminTeams';
-import AdminCertificates from './adminpages/AdminCertificates';
+import AdminCertificatesV2 from './adminpages/AdminCertificatesV2';
+import CertificateEditor from './components/CertificateEditor';
 import { ThemeProvider } from "./components/ThemeProvider";
 
 function App() {
@@ -60,7 +61,8 @@ function App() {
         <Route path="/admin/settings" element={<AdminSettings />} />
         <Route path="/admin/house-council" element={<AdminHouseCouncil />} /> {/* Added House Council route */}
         <Route path="/admin/teams" element={<AdminTeams />} /> {/* Added Teams route */}
-        <Route path="/admin/certificates" element={<AdminCertificates />} /> {/* Added Certificates route */}
+        <Route path="/admin/certificates" element={<AdminCertificatesV2 />} /> {/* Added Certificates route (V2) */}
+        <Route path="/certificate-editor" element={<CertificateEditor />} /> {/* Certificate Editor route */}
       </Routes>
       <Toaster richColors position="top-right" />
     </ThemeProvider>

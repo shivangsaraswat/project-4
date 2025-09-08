@@ -1,9 +1,8 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence, useIsPresent } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import Layout from '../components/Layout';
 import Footer from '../components/ui/Footer';
-import BG2 from '../assets/Background2.png';
 import houseCouncilData from '../data/houseCouncil.json';
 import pastEventsData from '../data/pastEvents.json';
 import upcomingEventsData from '../data/upcomingEvents.json';
@@ -340,361 +339,406 @@ const LandingPage: React.FC = () => {
     <div className="relative w-full bg-white text-gray-900">
       <Layout>
         {/* Hero Section */}
-        <section
-          id="hero"
-          ref={setSectionRef('hero')}
-          className="relative w-full min-h-screen bg-center bg-cover bg-no-repeat flex items-center justify-center overflow-hidden"
-          style={{
-            backgroundImage: `url(${BG2})`,
-            marginTop: '-130px',
-            paddingTop: '130px'
-          }}
-        >
-          {/* Enhanced Background Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-br from-black/40 via-black/30 to-purple-900/20"></div>
-          
-          {/* Animated Background Elements */}
-          <div className="absolute inset-0 overflow-hidden">
-            <div className="absolute -top-40 -right-40 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl animate-pulse"></div>
-            <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl animate-pulse animation-delay-1000"></div>
+        <section className="relative min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 overflow-hidden -mt-20">
+          {/* Background Pattern */}
+          <div className="absolute inset-0 opacity-[0.03]">
+            <svg className="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="heroGrid" width="8" height="8" patternUnits="userSpaceOnUse">
+                  <path d="M 8 0 L 0 0 0 8" fill="none" stroke="currentColor" strokeWidth="0.5"/>
+                </pattern>
+              </defs>
+              <rect width="100" height="100" fill="url(#heroGrid)" />
+            </svg>
           </div>
 
-          <div className={`relative z-10 max-w-7xl mx-auto px-6 text-center transition-all duration-1000 ${
-            isVisible.hero ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}>
-            {/* Premium Badge */}
-            <div className="inline-flex items-center px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white/90 text-sm font-medium mb-8 animate-fade-in-up">
-              <span className="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></span>
-              Excellence in Education Since 2020
-            </div>
+          {/* Floating Elements */}
+          <div className="absolute inset-0">
+            <div className="absolute top-32 left-20 w-3 h-3 bg-blue-400 rounded-full animate-pulse opacity-60"></div>
+            <div className="absolute top-48 right-32 w-2 h-2 bg-purple-400 rounded-full animate-pulse animation-delay-1000 opacity-40"></div>
+            <div className="absolute bottom-40 left-1/4 w-2.5 h-2.5 bg-indigo-400 rounded-full animate-pulse animation-delay-2000 opacity-50"></div>
+            <div className="absolute top-1/3 right-20 w-1.5 h-1.5 bg-pink-400 rounded-full animate-pulse animation-delay-3000 opacity-60"></div>
+            <div className="absolute bottom-1/3 right-1/4 w-2 h-2 bg-cyan-400 rounded-full animate-pulse animation-delay-4000 opacity-40"></div>
+          </div>
 
-            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black leading-[0.9] mb-8 tracking-tight">
-              <span className="block text-white animate-fade-in-up" style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>
-                Namdapha
-              </span>
-              <span className="block bg-gradient-to-r from-purple-400 via-pink-400 to-purple-300 bg-clip-text text-transparent animate-fade-in-up animation-delay-300">
-                House
-              </span>
-            </h1>
-            
-            <p className="text-white/80 text-lg sm:text-xl md:text-2xl max-w-4xl mx-auto mb-12 animate-fade-in-up animation-delay-600 leading-relaxed font-light">
-              Where Excellence Meets Community. Join us in our journey of academic achievement,
-              cultural celebration, and lifelong friendships.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-6 animate-fade-in-up animation-delay-900">
+          <div className="relative z-10 max-w-7xl mx-auto px-6 pt-40 pb-24">
+            {/* Status Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-center mb-12"
+            >
+              <div className="inline-flex items-center px-6 py-3 bg-white/80 backdrop-blur-sm border border-blue-200/50 rounded-full text-blue-700 text-sm font-semibold shadow-lg">
+                <div className="w-2 h-2 bg-green-500 rounded-full mr-3 animate-pulse"></div>
+                🏠 Excellence in Education Since 2020
+              </div>
+            </motion.div>
+
+            {/* Main Headline */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+              className="text-center mb-8"
+            >
+              <h1 className="text-7xl md:text-8xl lg:text-9xl font-black leading-[0.85] tracking-tight text-gray-900 mb-4">
+                <span className="block">Namdapha</span>
+                <span className="block bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
+                  House
+                </span>
+              </h1>
+            </motion.div>
+
+            {/* Subtitle */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="text-center mb-16"
+            >
+              <p className="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed font-light">
+                Where excellence meets community. Join us in our journey of academic achievement,
+                <br className="hidden md:block" />
+                cultural celebration, and lifelong friendships at IIT Madras.
+              </p>
+            </motion.div>
+
+            {/* CTA Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-20"
+            >
               <Link
                 to="/whatsapp-verify"
-                className="group relative px-10 py-5 rounded-2xl text-white text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-2xl overflow-hidden"
-                style={{
-                  background: 'linear-gradient(135deg, #25D366 0%, #1EBE56 100%)',
-                  boxShadow: '0 20px 40px rgba(37, 211, 102, 0.3)'
-                }}
+                className="group bg-blue-600 hover:bg-blue-700 text-white px-10 py-5 rounded-2xl font-bold text-lg transition-all duration-300 hover:scale-105 shadow-xl hover:shadow-2xl flex items-center gap-3"
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                <span className="relative flex items-center">
-                  Join WhatsApp Community
-                  <svg className="w-5 h-5 ml-2 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </span>
+                <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.63z"/>
+                </svg>
+                Join WhatsApp Community
+                <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
               </Link>
               
               <Link
                 to="/about"
-                className="group px-10 py-5 rounded-2xl border-2 border-white/30 text-white hover:bg-white hover:text-gray-900 transition-all duration-300 text-lg font-semibold backdrop-blur-sm hover:backdrop-blur-md hover:shadow-2xl"
+                className="group bg-white/80 backdrop-blur-sm hover:bg-white text-gray-900 px-10 py-5 rounded-2xl font-bold text-lg transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl border border-gray-200/50 flex items-center gap-3"
               >
-                <span className="flex items-center">
-                  Learn More
-                  <svg className="w-5 h-5 ml-2 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </span>
+                Learn More
+                <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
               </Link>
-            </div>
+            </motion.div>
 
-            {/* Stats Row */}
-            <div className="grid grid-cols-3 gap-8 max-w-2xl mx-auto mt-16 animate-fade-in-up animation-delay-1200">
+            {/* Stats */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              className="grid grid-cols-3 gap-12 max-w-3xl mx-auto"
+            >
               <div className="text-center">
-                <div className="text-3xl font-bold text-white mb-2">500+</div>
-                <div className="text-white/70 text-sm font-medium">Active Members</div>
+                <div className="text-5xl font-black text-gray-900 mb-3">500+</div>
+                <div className="text-gray-600 font-semibold">Active Members</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-white mb-2">50+</div>
-                <div className="text-white/70 text-sm font-medium">Events Hosted</div>
+                <div className="text-5xl font-black text-gray-900 mb-3">50+</div>
+                <div className="text-gray-600 font-semibold">Events Hosted</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-white mb-2">10+</div>
-                <div className="text-white/70 text-sm font-medium">Active Clubs</div>
+                <div className="text-5xl font-black text-gray-900 mb-3">15+</div>
+                <div className="text-gray-600 font-semibold">Active Teams</div>
               </div>
-            </div>
+            </motion.div>
           </div>
 
-          {/* Modern Scroll Indicator */}
+          {/* Scroll Indicator */}
           <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <div className="flex flex-col items-center text-white/60">
-              <div className="text-xs font-medium mb-2 tracking-wider uppercase">Scroll</div>
-              <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center relative">
-                <div className="w-1 h-3 bg-white/50 rounded-full mt-2 animate-pulse"></div>
+            <div className="flex flex-col items-center text-gray-500">
+              <div className="text-xs font-semibold mb-3 uppercase tracking-wider">Scroll</div>
+              <div className="w-6 h-10 border-2 border-gray-400 rounded-full flex justify-center">
+                <div className="w-1 h-3 bg-gray-500 rounded-full mt-2 animate-pulse"></div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* About Section */}
-        <section
-          id="about"
-          ref={setSectionRef('about')}
-          className="py-32 bg-gradient-to-br from-slate-50 via-white to-purple-50/30 relative overflow-hidden"
-        >
-          {/* Background Pattern */}
-          <div className="absolute inset-0 opacity-5">
-            <div className="absolute inset-0" style={{
-              backgroundImage: `radial-gradient(circle at 25% 25%, #8b5cf6 0%, transparent 50%), radial-gradient(circle at 75% 75%, #06b6d4 0%, transparent 50%)`,
-            }}></div>
-          </div>
-
-          <div className={`relative max-w-7xl mx-auto px-6 transition-all duration-1000 ${
-            isVisible.about ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}>
+        {/* Features Section */}
+        <section className="py-32 bg-white">
+          <div className="max-w-7xl mx-auto px-6">
             {/* Section Header */}
             <div className="text-center mb-20">
-              <div className="inline-flex items-center px-4 py-2 rounded-full bg-purple-100 text-purple-700 text-sm font-semibold mb-6">
-                <span className="w-2 h-2 bg-purple-500 rounded-full mr-2"></span>
-                Our Story
-              </div>
-              <h2 className="text-5xl md:text-6xl font-black text-gray-900 mb-8 tracking-tight">
-                About <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Namdapha House</span>
-              </h2>
-              <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed font-light">
-                Named after the pristine Namdapha National Park, our house embodies the spirit of
-                exploration, conservation, and unity. We are a vibrant community of learners,
-                innovators, and leaders committed to excellence in all endeavors.
-              </p>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="inline-flex items-center px-4 py-2 bg-blue-50 border border-blue-200 rounded-full text-blue-700 text-sm font-semibold mb-8"
+              >
+                ✨ What Makes Us Special
+              </motion.div>
+              
+              <motion.h2
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="text-5xl md:text-6xl font-black text-gray-900 mb-6 tracking-tight"
+              >
+                Excellence Through
+                <br />
+                <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Community</span>
+              </motion.h2>
+              
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1 }}
+                className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed"
+              >
+                Discover what makes Namdapha House a unique home for academic excellence, 
+                cultural diversity, and lifelong friendships.
+              </motion.p>
             </div>
 
-            <div className="grid lg:grid-cols-2 gap-16 items-center mb-20">
-              {/* Mission Content */}
-              <div className="space-y-8">
-                <div className="space-y-6">
-                  <h3 className="text-3xl font-bold text-gray-900">Our Mission</h3>
-                  <p className="text-lg text-gray-600 leading-relaxed">
-                    To foster an environment where academic excellence meets personal growth,
-                    where diversity is celebrated, and where every member is empowered to
-                    reach their full potential while contributing to the greater community.
-                  </p>
-                </div>
-
-                {/* Enhanced Feature List */}
-                <div className="grid grid-cols-1 gap-4">
-                  {[
-                    { icon: '🎓', title: 'Academic Excellence & Innovation', desc: 'Pushing boundaries in learning and research' },
-                    { icon: '🌍', title: 'Cultural Diversity & Inclusion', desc: 'Celebrating our multicultural community' },
-                    { icon: '👑', title: 'Leadership Development', desc: 'Nurturing tomorrow\'s leaders today' },
-                    { icon: '🤝', title: 'Community Service & Impact', desc: 'Making a difference in our society' }
-                  ].map((item, index) => (
-                    <div key={index} className="flex items-start space-x-4 p-4 rounded-xl bg-white/60 backdrop-blur-sm border border-gray-100 hover:shadow-lg transition-all duration-300">
-                      <div className="text-2xl">{item.icon}</div>
-                      <div>
-                        <h4 className="font-semibold text-gray-900 mb-1">{item.title}</h4>
-                        <p className="text-sm text-gray-600">{item.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Enhanced Values Card */}
-              <div className="max-w-2xl mx-auto lg:mx-0">
-                <AnimatedValueCard />
-              </div>
+            {/* Features Grid */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+              {[
+                {
+                  icon: '🎓',
+                  title: 'Academic Excellence',
+                  description: 'Fostering a culture of learning and intellectual growth through collaborative study groups and mentorship programs.',
+                  color: 'blue'
+                },
+                {
+                  icon: '🌍',
+                  title: 'Cultural Diversity',
+                  description: 'Celebrating our multicultural community with festivals, cultural exchanges, and inclusive activities.',
+                  color: 'purple'
+                },
+                {
+                  icon: '👑',
+                  title: 'Leadership Development',
+                  description: 'Nurturing tomorrow\'s leaders through student council, team management, and community service initiatives.',
+                  color: 'indigo'
+                },
+                {
+                  icon: '🤝',
+                  title: 'Community Support',
+                  description: 'Building strong bonds through peer support, wellness programs, and a caring residential environment.',
+                  color: 'green'
+                },
+                {
+                  icon: '🎨',
+                  title: 'Creative Expression',
+                  description: 'Encouraging artistic talents through music, drama, art exhibitions, and creative workshops.',
+                  color: 'pink'
+                },
+                {
+                  icon: '🏆',
+                  title: 'Sports & Recreation',
+                  description: 'Promoting physical wellness through inter-house competitions, fitness programs, and recreational activities.',
+                  color: 'orange'
+                }
+              ].map((feature, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="group bg-gray-50 hover:bg-white rounded-2xl p-8 transition-all duration-300 hover:shadow-xl hover:scale-105 border border-gray-100 hover:border-gray-200"
+                >
+                  <div className="text-4xl mb-6">{feature.icon}</div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-4">{feature.title}</h3>
+                  <p className="text-gray-600 leading-relaxed">{feature.description}</p>
+                </motion.div>
+              ))}
             </div>
 
             {/* Stats Section */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 p-8 rounded-3xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white">
-              {[
-                { number: '500+', label: 'Active Members', icon: '👥' },
-                { number: '50+', label: 'Events Hosted', icon: '🎉' },
-                { number: '10+', label: 'Active Clubs', icon: '🏆' },
-                { number: '95%', label: 'Satisfaction Rate', icon: '⭐' }
-              ].map((stat, index) => (
-                <div key={index} className="text-center">
-                  <div className="text-3xl mb-2">{stat.icon}</div>
-                  <div className="text-3xl font-bold mb-2">{stat.number}</div>
-                  <div className="text-white/80 text-sm font-medium">{stat.label}</div>
-                </div>
-              ))}
-            </div>
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bg-slate-900 rounded-3xl p-12 text-white"
+            >
+              <div className="text-center mb-12">
+                <h3 className="text-3xl font-bold mb-4">Our Impact in Numbers</h3>
+                <p className="text-gray-300 text-lg">Building a legacy of excellence and community engagement</p>
+              </div>
+              
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+                {[
+                  { number: '500+', label: 'Active Members', icon: '👥' },
+                  { number: '50+', label: 'Annual Events', icon: '🎉' },
+                  { number: '15+', label: 'Active Teams', icon: '🏆' },
+                  { number: '10+', label: 'Years Legacy', icon: '⭐' }
+                ].map((stat, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="text-center"
+                  >
+                    <div className="text-3xl mb-3">{stat.icon}</div>
+                    <div className="text-4xl font-black mb-2">{stat.number}</div>
+                    <div className="text-gray-300 font-medium">{stat.label}</div>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
           </div>
         </section>
 
-        {/* Interactive Clubs Section */}
-        <section
-          id="clubs"
-          ref={setSectionRef('clubs')}
-          className="py-20 bg-gradient-to-br from-purple-50 to-white relative overflow-hidden"
-        >
-          {/* Section Header */}
-          <div className={`max-w-7xl mx-auto px-6 mb-16 transition-all duration-1000 ${
-            isVisible.clubs ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}>
-            <div className="text-center">
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                Our <span className="text-purple-600">Clubs</span>
-              </h2>
-              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                Discover your passion and connect with like-minded individuals through our diverse range of clubs
-              </p>
+        {/* Our Clubs Section */}
+        <section className="py-32 bg-white relative overflow-hidden">
+          <div className="max-w-7xl mx-auto px-6">
+            {/* Section Header */}
+            <div className="text-center mb-20">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="inline-flex items-center px-4 py-2 bg-indigo-50 border border-indigo-200 rounded-full text-indigo-700 text-sm font-semibold mb-8"
+              >
+                🏆 Our Community
+              </motion.div>
+              
+              <motion.h2
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="text-5xl md:text-6xl font-black text-gray-900 mb-6 tracking-tight"
+              >
+                Active <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Clubs</span>
+              </motion.h2>
+              
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1 }}
+                className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed"
+              >
+                Discover diverse opportunities to pursue your passions and connect with like-minded individuals.
+              </motion.p>
             </div>
-          </div>
 
-          {/* Modern Horizontal Club Display */}
-          <div className="max-w-6xl mx-auto px-6">
-            {/* Club Logo Circles - Horizontal Layout */}
-            <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 mb-16">
-              {clubs.slice(0, 4).map((club, index) => (
-                <div
+            {/* Clubs Grid */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+              {clubs.map((club, index) => (
+                <motion.div
                   key={club.id}
-                  className={`group relative w-32 h-32 md:w-40 md:h-40 rounded-full shadow-lg border-2 flex items-center justify-center text-5xl md:text-6xl cursor-pointer transition-all duration-500 hover:scale-105 hover:shadow-xl hover:-translate-y-1 animate-fadeInUp backdrop-blur-sm ${
-                    selectedClub?.id === club.id
-                      ? 'scale-105 shadow-xl -translate-y-1'
-                      : 'hover:border-purple-200'
-                  }`}
-                  style={{
-                    backgroundColor: selectedClub?.id === club.id ? 'rgba(147, 51, 234, 0.08)' : 'rgba(255, 255, 255, 0.9)',
-                    borderColor: selectedClub?.id === club.id ? '#9333ea' : 'rgba(147, 51, 234, 0.18)',
-                    color: selectedClub?.id === club.id ? '#9333ea' : '#6b7280',
-                    animationDelay: `${index * 0.2}s`
-                  }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
                   onClick={() => setSelectedClub(club)}
+                  className="group cursor-pointer bg-gray-50 hover:bg-white rounded-2xl p-8 transition-all duration-300 hover:shadow-xl hover:scale-105 border border-gray-100 hover:border-indigo-200"
                 >
-                  {/* Soft glow effect */}
-                  <div className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-200 to-indigo-200 opacity-0 group-hover:opacity-30 transition-opacity duration-500"></div>
-
-                  {/* simplified, smooth logo (no layoutId morph) — keeps a pleasant hover and 3D depth */}
-                  <motion.div
-                    className="relative z-10 flex items-center justify-center w-full h-full transition-transform duration-300"
-                    whileHover={{ y: -4, scale: 1.03 }}
-                    whileTap={{ scale: 0.98 }}
-                    style={{
-                      borderRadius: '9999px',
-                      boxShadow: '0 18px 36px rgba(16,24,40,0.36), 0 8px 18px rgba(147,51,234,0.06)',
-                      background: 'rgba(255,255,255,0.02)',
-                      willChange: 'transform, box-shadow'
-                    }}
-                  >
-                    <div
-                      className="flex items-center justify-center w-3/4 h-3/4"
-                      style={{
-                        filter: 'drop-shadow(0 22px 40px rgba(2,6,23,0.45))',
-                        transformStyle: 'preserve-3d'
-                      }}
-                    >
-                      {club.logo}
-                    </div>
-                  </motion.div>
-
-                  {/* Subtle pulse */}
-                  <div className="absolute inset-0 rounded-full bg-purple-100 opacity-0 animate-pulse group-hover:opacity-20"></div>
-                </div>
+                  <div className="text-4xl mb-6">{club.logo}</div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-indigo-600 transition-colors">
+                    {club.name}
+                  </h3>
+                  <p className="text-gray-600 mb-4 leading-relaxed line-clamp-3">
+                    {club.description}
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-semibold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+                      {club.members} members
+                    </span>
+                    <svg className="w-5 h-5 text-indigo-600 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </div>
+                </motion.div>
               ))}
             </div>
 
-            {/* Popup modal (appears when a club is selected)*/}
+            {/* CTA Section */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bg-indigo-600 rounded-3xl p-12 text-white text-center"
+            >
+              <h3 className="text-3xl font-bold mb-4">Ready to Get Involved?</h3>
+              <p className="text-xl text-indigo-100 mb-8 max-w-2xl mx-auto">
+                Join one of our amazing clubs and become part of something bigger.
+              </p>
+              <Link
+                to="/whatsapp-verify"
+                className="inline-flex items-center px-8 py-4 bg-white text-indigo-600 rounded-2xl font-bold text-lg hover:bg-indigo-50 transition-all duration-300 hover:scale-105 shadow-xl"
+              >
+                Join Our Community
+                <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </Link>
+            </motion.div>
+
+            {/* Club Modal */}
             <AnimatePresence>
               {selectedClub && (
                 <motion.div
-                  key={selectedClub.id}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.18, ease: "easeInOut" }}
-                  className="fixed inset-0 z-50 flex items-center justify-center p-4"
+                  className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+                  onClick={() => setSelectedClub(null)}
                 >
-                  {/* subtle dim backdrop only */}
-                  <div
-                    className="absolute inset-0 bg-black/10"
-                    onClick={() => setSelectedClub(null)}
-                    aria-hidden
-                  />
-
-                  {/* modal panel - simple smooth scale + lift animation */}
                   <motion.div
-                    initial={{ y: 10, scale: 0.995, opacity: 0 }}
-                    animate={{ y: 0, scale: 1, opacity: 1 }}
-                    exit={{ y: 8, scale: 0.995, opacity: 0 }}
-                    transition={{ duration: 0.28, ease: "easeInOut" }}
-                    className="relative z-10 max-w-3xl w-full rounded-2xl overflow-hidden"
-                    style={{
-                      background: 'linear-gradient(180deg, rgba(255,255,255,0.06), rgba(147,51,234,0.03))',
-                      border: '1px solid rgba(255,255,255,0.08)',
-                      boxShadow: '0 30px 60px rgba(2,6,23,0.45)',
-                      backdropFilter: 'blur(6px)'
-                    }}
+                    initial={{ scale: 0.9, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.9, opacity: 0 }}
+                    className="bg-white rounded-3xl p-8 max-w-2xl w-full max-h-[80vh] overflow-y-auto"
+                    onClick={(e) => e.stopPropagation()}
                   >
-                    {/* soft purple-white edge and subtle vignette */}
-                    <div
-                      aria-hidden
-                      className="absolute inset-0 pointer-events-none rounded-2xl"
-                      style={{
-                        background:
-                          'linear-gradient(180deg, rgba(255,255,255,0.02), rgba(147,51,234,0.04))',
-                        mixBlendMode: 'soft-light'
-                      }}
-                    />
-
-                    {/* close button */}
-                    <button
-                      onClick={() => setSelectedClub(null)}
-                      aria-label="Close"
-                      className="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-white/8 text-white/90 flex items-center justify-center hover:bg-white/12 transition"
-                    >
-                      ×
-                    </button>
-
-                    <div className="relative p-6 text-gray-900">
-                      <div className="flex items-center gap-6 mb-4">
-                        <div
-                          className="w-20 h-20 rounded-2xl flex items-center justify-center text-4xl"
-                          style={{
-                            background: 'linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85))',
-                            border: '1px solid rgba(255,255,255,0.6)',
-                            boxShadow: '0 26px 50px rgba(2,6,23,0.35), 0 8px 20px rgba(147,51,234,0.08)',
-                            transform: 'translateZ(12px)'
-                          }}
-                        >
-                          {selectedClub.logo}
-                        </div>
+                    <div className="flex items-center justify-between mb-6">
+                      <div className="flex items-center gap-4">
+                        <div className="text-4xl">{selectedClub.logo}</div>
                         <div>
-                          <h3 className="text-2xl font-bold mb-1">{selectedClub.name}</h3>
-                          <p className="text-purple-600 font-medium">{selectedClub.members} active members</p>
+                          <h3 className="text-2xl font-bold text-gray-900">{selectedClub.name}</h3>
+                          <p className="text-indigo-600 font-semibold">{selectedClub.members} active members</p>
                         </div>
                       </div>
-
-                      <p className="text-gray-700 mb-4 leading-relaxed">
-                        {selectedClub.description}
-                      </p>
-
-                      <div className="flex flex-wrap gap-3 mb-4">
+                      <button
+                        onClick={() => setSelectedClub(null)}
+                        className="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors"
+                      >
+                        <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                      </button>
+                    </div>
+                    
+                    <p className="text-gray-700 mb-6 leading-relaxed">{selectedClub.description}</p>
+                    
+                    <div className="mb-6">
+                      <h4 className="font-bold text-gray-900 mb-3">Activities</h4>
+                      <div className="flex flex-wrap gap-2">
                         {selectedClub.activities.map((activity, i) => (
-                          <span
-                            key={i}
-                            className="px-3 py-1 rounded-full text-sm font-semibold bg-white/10 text-purple-700 border border-white/10"
-                          >
+                          <span key={i} className="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-sm font-medium">
                             {activity}
                           </span>
                         ))}
                       </div>
-
-                      <div className="grid md:grid-cols-2 gap-3">
-                        <div className="bg-white/6 p-3 rounded-lg">
-                          <h4 className="text-sm text-gray-700 mb-1">Meeting Time</h4>
-                          <p className="text-gray-800 font-medium">{selectedClub.meetingTime}</p>
-                        </div>
-                        <div className="bg-white/6 p-3 rounded-lg">
-                          <h4 className="text-sm text-gray-700 mb-1">Contact</h4>
-                          <p className="text-gray-800 font-medium">{selectedClub.contact}</p>
-                        </div>
+                    </div>
+                    
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="bg-gray-50 p-4 rounded-xl">
+                        <h4 className="font-semibold text-gray-900 mb-1">Meeting Time</h4>
+                        <p className="text-gray-700">{selectedClub.meetingTime}</p>
+                      </div>
+                      <div className="bg-gray-50 p-4 rounded-xl">
+                        <h4 className="font-semibold text-gray-900 mb-1">Contact</h4>
+                        <p className="text-gray-700">{selectedClub.contact}</p>
                       </div>
                     </div>
                   </motion.div>
